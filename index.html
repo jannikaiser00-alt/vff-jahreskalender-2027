@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VfF · Jahreskalender 2027</title>
+<style>
+:root{font:15px/1.5 system-ui,-apple-system,sans-serif;color:#171a1e;background:#f6f6f3;--line:#d9dcd9;--muted:#535c61;--blue:#244e72}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:#244e72}a:hover{text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #3076a0;outline-offset:2px}
+header{background:#171a1e;color:white;border-bottom:4px solid #3a5c72}.shell{width:min(1480px,100% - 56px);margin:auto}header .shell{padding:31px 0 36px}.brand{font-size:.83rem;font-weight:700;letter-spacing:.075em}h1{font-size:clamp(2.1rem,5vw,4.5rem);line-height:1.03;letter-spacing:-.055em;margin:17px 0 10px}header p{margin:0;color:#e0e5e5}main{padding:24px 0 45px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar+.bar{margin-top:14px}.actions{margin-left:auto}.control{border:1px solid #aab1b1;border-radius:6px;background:white;color:#202528;padding:7px 11px}.control[aria-pressed=true],.primary{background:#222b33;color:white;border-color:#222b33}.pill{border:1px solid #aab1b1;border-radius:999px;padding:4px 10px;font-size:.84rem;font-weight:650}.pill[aria-pressed=false]{background:white;color:#5a6266;text-decoration:line-through}.check{display:inline-flex;gap:7px;align-items:center;font-size:.86rem}.hint{color:var(--muted);font-size:.86rem;margin:13px 0 19px}
+.calendar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.month{border:1px solid var(--line);border-radius:9px;background:white;overflow:hidden}.month h2{font-size:1.13rem;margin:0;letter-spacing:-.025em}.month-head{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.month-total{font-size:.75rem;color:var(--muted);text-align:right}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weekdays span{font-size:.69rem;text-align:center;color:#4f575b;padding:3px}
+.calendar.single{grid-template-columns:minmax(0,920px)}.single .day{min-height:76px}.single .event{white-space:normal;overflow-wrap:anywhere}
+.day{min-height:49px;border-top:1px solid #eceeec;border-right:1px solid #eceeec;min-width:0;padding:2px;overflow:hidden}.day:nth-child(7n){border-right:0}.day.empty{background:#f6f6f4}.day.weekend{background:#f5f6f5}.day.context{background:#edeff3}.day.drop{outline:2px solid #3176a2;outline-offset:-2px;background:#dbeaf4}.date{display:flex;justify-content:space-between;font-size:.75rem;padding:0 2px;color:#384145}.context .date::after{content:'•';color:#5b657e}
+.event{border:0;border-left:3px solid var(--accent);border-radius:3px;background:var(--tone);color:var(--ink);font-size:.69rem;font-weight:740;padding:3px 2px;width:100%;margin-top:2px;text-align:left;line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.event[draggable=true]{cursor:grab}.event:hover,.pill:hover{filter:brightness(.95)}.event[data-conflict=true]{outline:1px solid #a11930;outline-offset:-1px}
+.walk{--tone:#e5eee7;--ink:#193e2b;--accent:#3d7350}.review{--tone:#e4ecf3;--ink:#1e405d;--accent:#3c6689}.portfolio{--tone:#eee5f2;--ink:#52305e;--accent:#865993}.talk{--tone:#f7ebd8;--ink:#613b14;--accent:#986527}.show{--tone:#f4e2e3;--ink:#6e2c37;--accent:#a14b57}.internal{--tone:#ececef;--ink:#40424d;--accent:#656778}.event,.pill{background:var(--tone,#fff);color:var(--ink,#202528)}
+.issues{border:1px solid #d5ad83;background:#fff3e5;padding:10px 13px;margin:0 0 16px;border-radius:6px}.issues ul{margin:.35em 0 0;padding-left:20px}.agenda-month{margin:0 0 22px}.agenda-month h2{margin:0 0 6px;font-size:1.15rem}.agenda-row{display:grid;grid-template-columns:118px 125px minmax(0,1fr) 130px;gap:10px;align-items:center;padding:9px 12px;border:0;border-bottom:1px solid #e5e8e7;background:white;text-align:left;width:100%;color:inherit}.agenda-row:hover{background:#edf2f4}.agenda-row .tag{font-size:.75rem;color:var(--ink);background:var(--tone);border-left:3px solid var(--accent);padding:3px 7px;width:fit-content}.agenda-row small{color:var(--muted)}
+.notes{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}.notes summary{cursor:pointer;font-weight:700}.notes li{margin:6px 0}.notes p,.notes li{max-width:95ch}.notes h3{margin-bottom:4px}.notes ul{margin-top:4px}
+dialog{width:min(560px,calc(100% - 26px));max-height:calc(100% - 26px);border:1px solid #aab2b5;border-radius:12px;padding:24px;color:inherit}dialog::backdrop{background:#16202c80}dialog h2{margin:0 0 13px;line-height:1.18}fieldset{padding:0;border:0;margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}.field{display:grid;gap:3px;font-size:.85rem;font-weight:630}.field.full{grid-column:1/-1}.field input,.field textarea,.field select{min-width:0;width:100%;padding:7px;border:1px solid #acb3b4;border-radius:5px;background:white;color:#222}.field textarea{resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.modal-note{font-size:.85rem;color:var(--muted)}.modal-note:empty{display:none}[hidden]{display:none!important}
+@media(min-width:1230px){.day{min-height:51px}.event{padding-left:4px}}
+@media(max-width:1000px){.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.actions{margin-left:0}}
+@media(max-width:630px){.shell{width:calc(100% - 24px)}.calendar{grid-template-columns:1fr}.agenda-row{grid-template-columns:85px 87px minmax(0,1fr);font-size:.83rem;gap:6px}.agenda-row small{grid-column:3}.bar{gap:6px}.pill{font-size:.76rem}.month-head{padding:8px 10px}}
+@media print{header{background:white;color:black;border-bottom:2px solid black}header .shell{padding:0 0 10px}header p{color:black}.shell{width:100%}.actions,.mode,.check,.hint,.notes,dialog{display:none!important}.calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.month,.agenda-month{break-inside:avoid}.day{min-height:32px}.month-head{padding:2px 5px}.event,.pill,.day{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="shell"><div class="brand">VfF · Verein für Fotografie</div><h1>Jahreskalender 2027</h1><p>Basel und Nordwestschweiz · Programmentwurf</p></div></header>
+<main class="shell">
+<div class="bar">
+  <div class="mode bar"><button class="control" id="yearMode" aria-pressed="true">Kalender</button><button class="control" id="listMode" aria-pressed="false">Terminliste</button></div>
+  <label class="check">Monat <select id="monthSelect" class="control" aria-label="Monat auswählen"><option value="">Ganzes Jahr</option></select></label>
+  <label class="check"><input id="contextToggle" type="checkbox" checked> Ferien und Basler Anlässe</label>
+  <div class="actions bar"><button class="control" id="export">Plan exportieren</button><button class="control" id="import">Plan laden</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+</div>
+<div class="bar" id="filters" aria-label="Formate ein- und ausblenden"></div>
+<p class="hint" id="feedback" aria-live="polite">Termin anklicken zum Bearbeiten oder auf einen anderen Tag ziehen. Blau hinterlegte Tage zeigen Ferien, Feiertage oder grössere Basler Anlässe. Änderungen gelten für deine Kopie und werden in diesem Browser gespeichert.</p>
+<div id="issues" class="issues" hidden></div>
+<div class="calendar" id="calendar" aria-label="Jahreskalender"></div>
+<div id="agenda" hidden></div>
+<details class="notes"><summary>Planungsgrundlagen und offene Punkte</summary>
+<h3>Zeiten und Freigaben</h3>
+<ul>
+<li>Die Zeitfenster folgen dem aktuellen Förderdossier. Fotowalks 13:00 bis 15:00, Bildbesprechungen 19:00 bis 20:30, Portfolioabende 19:00 bis 21:00, Vorträge samstags 17:00 bis 18:30. Die Raumblöcke im Hauptkonzept umfassen bis zu drei Stunden für Bildbesprechungen und Vorträge sowie bis zu fünf Stunden für Portfolioabende, inklusive Vor- und Nachbereitung.</li>
+<li>Juli: Beide monatlichen Termine liegen in den Basler Sommerferien. August: Zusätzliche Abende liegen nach den Sommerferien. Oktober: Der Vortrag am 30.10. fällt in die Herbstmesse. Der Fotowalk am 24.10. ist bewusst in Muttenz vorgeschlagen.</li>
+<li>Alle Daten sind Vorschläge. Vor Veröffentlichung Verfügbarkeit des Co-Präsidiums, der Akademietermine, der Räume, der Referierenden und der Finanzierung abgleichen. Das Atelier im Rheinhafen ist für Innenanlässe vorgesehen. Treffpunkte und Schlechtwetterentscheide je Walk mit der Einladung klären. Eigene Kamera und Anmeldung einplanen. Die Teilnahme ist kostenlos.</li>
+<li>Die Vernissage ist der sichtbare Termin der Jahresausstellung. Ort, Laufzeit, Öffnungszeiten und Aufsicht bleiben bis zur Raumzusage offen. Ausstellungsbeteiligung ist freiwillig und läuft über eine offene Ausschreibung. Eine Teilnahme an früheren Formaten ist dafür nicht erforderlich.</li>
+<li>Die Vereinsversammlung ist vor Ort vorgeschlagen. Die Fristen 20, 10 und 7 Tage werden aus ihrem Datum berechnet. Grundlage ist Art. 11 der vorliegenden Statutenfassung. Termin und Traktanden nach der Gründung anhand der beschlossenen Fassung und der Jahresrechnung bestätigen.</li>
+</ul>
+<h3>Quellen</h3>
+<ul>
+<li><a href="https://data.bs.ch/explore/dataset/100397/">Schulferien Basel-Stadt</a> · <a href="https://grosserrat.bs.ch/images/dateien/sitzungskalender/sitzungskalender_gr_2025-2029.pdf">Sitzungskalender mit Feiertagen</a> · <a href="https://www.artbasel.com/basel">Art Basel</a> · <a href="https://www.basel.com/de/veranstaltungen/herbstmesse">Basler Herbstmesse</a></li>
+</ul>
+</details>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="editForm">
+<h2 id="editTitle">Termin bearbeiten</h2>
+<fieldset id="editFields" class="form-grid">
+<label class="field full">Thema oder Titel<input name="title" required maxlength="120"></label>
+<label class="field">Datum<input name="date" type="date" min="2027-01-01" max="2027-12-31" required></label>
+<label class="field">Status<select name="status"><option value="Vorschlag">Vorschlag</option><option value="Angefragt">Angefragt</option><option value="Bestätigt">Bestätigt</option></select></label>
+<label class="field">Beginn<input name="start" type="time"></label>
+<label class="field">Ende<input name="end" type="time"></label>
+<label class="field full">Ort oder Treffpunkt<input name="place" maxlength="140"></label>
+<label class="field full">Notizen<textarea name="note" rows="3" maxlength="1000"></textarea></label>
+</fieldset>
+<p class="modal-note" id="editHint"></p>
+<div class="modal-actions"><button type="button" class="control" id="closeEdit">Schliessen</button><button class="control primary" id="saveEdit">Speichern</button></div>
+</form>
+</dialog>
+<script>
+'use strict';
+const year = 2027;
+const formats = {
+  walk: {name:'Fotowalk', short:'Walk', times:['13:00','15:00'], target:12},
+  review: {name:'Bildbesprechung', short:'Bild', times:['19:00','20:30'], target:12},
+  portfolio: {name:'Portfolioabend', short:'Portfolio', times:['19:00','21:00'], target:2},
+  talk: {name:'Vortrag', short:'Vortrag', times:['17:00','18:30'], target:4},
+  show: {name:'Ausstellung', short:'Vern.', times:['18:00','20:00'], target:1},
+  internal: {name:'Vereinsplanung', short:'Intern', times:['','']}
+};
+const months = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const weekdays = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+const atelier = 'Atelier am Basler Rheinhafen (vorgesehen)';
+const walkIdeas = [
+  ['01-16','Winterlicht am Rhein','Basel, Kleinbasler Rheinufer'],
+  ['02-28','Linien und Flächen','Basel, Dreispitz'],
+  ['03-06','Frühling im Detail','Basel, Merian Gärten'],
+  ['04-11','Spuren der Zeit','Basel, St. Alban'],
+  ['05-22','Muster und Strukturen','Basel, Hafen und Klybeck'],
+  ['06-13','Bewegung und Rhythmus','Basel, Grossbasler Rheinufer'],
+  ['07-17','Schatten und Kontraste','Basel, Altstadt'],
+  ['08-22','Spiegelungen am Wasser','Basel, Lange Erlen / Wiese'],
+  ['09-11','Zwischen Natur und Stadt','Riehen, Wenkenpark und Umgebung'],
+  ['10-24','Herbstfarben in Serie','Muttenz, Wartenberg'],
+  ['11-06','Jahrmarkt im Bild','Basel, Herbstmesse'],
+  ['12-05','Licht in der Altstadt','Basel, Altstadt']
+];
+const reviewIdeas = [
+  ['01-25','Ein Bild, mehrere Lesarten'],
+  ['02-02','Linien und Blickführung'],
+  ['03-17','Details, die ein Bild tragen'],
+  ['04-22','Was erzählt der Ausschnitt?'],
+  ['05-28','Struktur und Wiederholung'],
+  ['06-21','Bewegung im Einzelbild'],
+  ['07-27','Licht und Schatten'],
+  ['08-18','Welche Bilder passen zusammen?'],
+  ['09-16','Reihenfolge und Rhythmus'],
+  ['10-01','Farbe als Verbindung'],
+  ['11-08','Vom Bildschirm zum Abzug'],
+  ['12-14','Bilder, die geblieben sind']
+];
+function createEvent(id,type,day,title,place,note='',times=formats[type].times){
+  const [start,end]=times;
+  return {id,type,date:year+'-'+day,title,place,note,start,end,status:'Vorschlag'};
+}
+const original = [
+  ...walkIdeas.map(([day,title,place],i)=>createEvent('w'+(i+1),'walk',day,title,place,'Route, Treffpunkt, Weglänge und Zugänglichkeit noch prüfen. Eigene Kamera und Anmeldung.')),
+  ...reviewIdeas.map(([day,title],i)=>createEvent('b'+(i+1),'review',day,title,atelier,'Der Themenimpuls ist freiwillig. Eigene Bilder mitbringen oder zuhören. Richtwert 8 bis 12 Personen.')),
+  createEvent('p1','portfolio','08-26','Bildauswahl und Aufbau',atelier,'Eine Mappe oder digitale Auswahl mitbringen. Zwei kleine Tischrunden, Richtwert 6 bis 8 Personen.'),
+  createEvent('p2','portfolio','09-22','Bildfolge und Präsentation',atelier,'Eigene Auswahl und eine Frage mitbringen. Einstieg auch ohne ersten Abend möglich.'),
+  createEvent('v1','talk','09-04','Eine fotografische Serie entwickeln',atelier,'Themenvorschlag. Referierende offen; Input mit anschliessender Fragerunde.'),
+  createEvent('v2','talk','10-30','Architektur, Raum und Perspektive',atelier,'Themenvorschlag. Referierende offen. Termin liegt während der Basler Herbstmesse.'),
+  createEvent('v3','talk','11-13','Vom Digitalbild zum fertigen Print',atelier,'Themenvorschlag. Referierende offen; Input mit anschliessender Fragerunde.'),
+  createEvent('v4','talk','12-11','Einblick in ein fotografisches Langzeitprojekt',atelier,'Themenvorschlag. Referierende offen; Input mit anschliessender Fragerunde.'),
+  createEvent('a1','show','11-26','Jahresausstellung · Vernissage','Basel, Raum offen','Zeitvorschlag für die Vernissage. Raum, Laufzeit, Öffnungszeiten und Abbau separat mit dem Veranstaltungsort festlegen.'),
+  createEvent('gv','internal','06-03','Ordentliche Vereinsversammlung','Basel, Ort offen','Vor Ort. Einladungs- und Traktandenfristen gemäss Art. 11 werden automatisch berechnet.',['19:00','20:30'])
+];
+const linked = [
+  ['gv-invite','gv',20,'Einladung zur Vereinsversammlung','Spätester Versand mit Datum, Zeit, Ort und vorgesehenen Traktanden.','Einladung'],
+  ['gv-items','gv',10,'Frist für zusätzliche Traktanden','Anträge für zusätzliche Traktanden müssen spätestens heute eingehen.','Anträge'],
+  ['gv-papers','gv',7,'Traktanden und Unterlagen zustellen','Spätester Versand der vollständigen Traktandenliste und erforderlichen Unterlagen.','Unterl.'],
+  ['a-call','a1',84,'Ausschreibung für die Ausstellung','Thema, Kriterien, Einreichung und Bildrechte kommunizieren. Raum und Mittel vorher klären.','Aufruf'],
+  ['a-submit','a1',56,'Einreichfrist für die Ausstellung','Arbeiten entgegennehmen und Präsentationsmöglichkeiten klären.','Eingabe'],
+  ['a-select','a1',42,'Bildauswahl und Kuratierung','Auswahl gemäss Kriterien, Zusagen und Bildfreigaben.','Auswahl'],
+  ['a-print','a1',21,'Druckfreigabe für die Ausstellung','Probeansichten, Produktionsfreigabe und Zeit für Nachdruck einplanen.','Druck'],
+  ['a-build','a1',1,'Aufbau der Ausstellung','Hängung, Beschriftung und Ablauf vor Ort prüfen.','Aufbau']
+];
+const contextDates = [
+  ['01-01','01-03','Neujahr / Weihnachtsferien'],['02-06','02-21','Fasnachts- und Sportferien'],
+  ['02-15','02-17','Basler Fasnacht'],['03-20','04-04','Frühjahrsferien (inkl. Ostern)'],
+  ['05-01','05-01','Tag der Arbeit'],['05-06','05-06','Auffahrt'],['05-17','05-17','Pfingstmontag'],
+  ['06-17','06-20','Art Basel'],['07-03','08-15','Sommerferien'],['08-01','08-01','Bundesfeier'],
+  ['10-02','10-17','Herbstferien'],['10-23','11-09','Basler Herbstmesse'],
+  ['12-18','12-31','Weihnachtsferien']
+];
+const $ = id=>document.getElementById(id);
+const pad = n=>String(n).padStart(2,'0');
+const iso = (m,d)=>year+'-'+pad(m)+'-'+pad(d);
+const dayOf = date=>new Date(date+'T12:00:00Z').getUTCDay();
+const dateLabel = date=>weekdays[dayOf(date)]+' '+date.slice(8)+'.'+date.slice(5,7)+'.';
+function daysBefore(date,days){
+  const value=new Date(date+'T12:00:00Z');
+  value.setUTCDate(value.getUTCDate()-days);
+  return value.toISOString().slice(0,10);
+}
+function getContext(date){
+  const part=date.slice(5);
+  return contextDates.filter(([first,last])=>part>=first&&part<=last).map(([, ,name])=>name).join(' · ');
+}
+function getAllEvents(){
+  return events.concat(linked.map(([id,parent,days,title,note,short])=>{
+    const anchor=events.find(event=>event.id===parent);
+    return {id,type:'internal',title,note,short,derived:true,date:daysBefore(anchor.date,days),place:'',status:'Vorschlag',start:'',end:''};
+  }));
+}
+const key = 'vff-jahreskalender-2027-github-v1';
+const statuses = ['Vorschlag','Angefragt','Bestätigt'];
+const textFields = {title:120,place:140,note:1000};
+function dateValid(value){
+  if(typeof value!=='string'||!/^2027-\d{2}-\d{2}$/.test(value))return false;
+  const parsed=new Date(value+'T12:00:00Z');
+  return !Number.isNaN(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
+}
+function validBackup(data){
+  if(data?.year!==year||data?.version!==1||!Array.isArray(data.events)||data.events.length!==original.length)return false;
+  return original.every(base=>{
+    const matching=data.events.filter(event=>event?.id===base.id&&event?.type===base.type);
+    if(matching.length!==1)return false;
+    const [event]=matching;
+    return dateValid(event.date)&&statuses.includes(event.status)&&typeof event.title==='string'&&event.title.trim().length>0&&
+      Object.entries(textFields).every(([field,limit])=>typeof event[field]==='string'&&event[field].length<=limit)&&
+      ['start','end'].every(field=>typeof event[field]==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/.test(event[field]))&&
+      ((!event.start&&!event.end)||(event.start&&event.end&&event.end>event.start));
+  });
+}
+function cleanBackup(data){
+  return data.events.map(({id,type,date,title,place,note,start,end,status})=>({id,type,date,title,place,note,start,end,status}));
+}
+let events = original.map(event=>({...event}));
+try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(validBackup(saved))events=cleanBackup(saved);
+}catch{}
+const active = new Set(Object.keys(formats));
+let mode = 'year';
+let moving = null;
+let editing = null;
+function message(value){$('feedback').textContent=value}
+function persist(value){
+  try{
+    localStorage.setItem(key,JSON.stringify({year,version:1,events}));
+    message(value+' Deine Kopie ist in diesem Browser gespeichert.');
+  }catch{
+    message(value+' Lokales Speichern ist hier nicht verfügbar. Sichere den Plan über «Plan exportieren».');
+  }
+  render();
+}
+function make(tag,className,content){
+  const element=document.createElement(tag);
+  if(className)element.className=className;
+  if(content!==undefined)element.textContent=content;
+  return element;
+}
+for(const [index,name] of months.entries()){
+  const option=make('option','',name);
+  option.value=index+1;
+  $('monthSelect').append(option);
+}
+function renderFilters(){
+  const holder=$('filters');
+  if(!holder.childElementCount){
+    for(const [type,format] of Object.entries(formats)){
+      const button=make('button','pill '+type);
+      button.dataset.type=type;
+      button.addEventListener('click',()=>{
+        if(active.has(type))active.delete(type);
+        else active.add(type);
+        render();
+      });
+      holder.append(button);
+    }
+  }
+  for(const button of holder.children){
+    const type=button.dataset.type;
+    const count=events.filter(event=>event.type===type).length;
+    button.textContent=formats[type].name+(type==='internal'?'':' · '+count);
+    button.setAttribute('aria-pressed',active.has(type));
+  }
+}
+function collectIssues(all){
+  const notes=[];
+  const dates=new Map();
+  for(const event of all){
+    if(event.type==='internal'&&event.id!=='gv')continue;
+    if(!dates.has(event.date))dates.set(event.date,[]);
+    dates.get(event.date).push(event);
+  }
+  const conflicts=new Set();
+  for(const [date,items] of dates){
+    if(items.length<2)continue;
+    conflicts.add(date);
+    notes.push(dateLabel(date)+' Mehrere Anlässe am selben Tag.');
+  }
+  const select=(type,month)=>events.filter(event=>event.type===type&&Number(event.date.slice(5,7))===month);
+  for(const [i,name] of months.entries()){
+    for(const type of ['walk','review']){
+      const count=select(type,i+1).length;
+      if(count!==1)notes.push(name+' · '+count+' '+formats[type].name+(count===1?'':'-Termine')+' (Ziel 1).');
+    }
+  }
+  for(const event of events){
+    const d=dayOf(event.date);
+    const wrong=(event.type==='walk'&&d!==0&&d!==6)||(event.type==='review'&&(d===0||d===6))||(event.type==='talk'&&d!==6);
+    if(wrong)notes.push(dateLabel(event.date)+' '+formats[event.type].name+' liegt ausserhalb des geplanten Wochentags.');
+    if(['portfolio','talk','show'].includes(event.type)&&event.date<'2027-07-01')notes.push(dateLabel(event.date)+' '+formats[event.type].name+' liegt vor der zweiten Jahreshälfte.');
+    if(event.id==='gv'&&event.date>'2027-06-30')notes.push('Vereinsversammlung liegt nach dem 30. Juni (Art. 11).');
+  }
+  if(all.some(event=>event.derived&&event.date<'2027-01-01'))notes.push('Eine abgeleitete Frist liegt vor 2027. Prüft sie in der Terminliste im Ganzjahresmodus.');
+  const box=$('issues');
+  box.replaceChildren();
+  box.hidden=notes.length===0;
+  if(notes.length){
+    const list=make('ul');
+    for(const note of notes)list.append(make('li','',note));
+    box.append(make('strong','','Termincheck'),list);
+  }
+  return conflicts;
+}
+function getMonth(m,items,conflicts){
+  const month=make('section','month');
+  const head=make('div','month-head');
+  const count=items.filter(event=>event.type!=='internal').length;
+  head.append(make('h2','',months[m-1]),make('span','month-total',count+' '+(count===1?'Anlass':'Anlässe')));
+  const week=make('div','weekdays');
+  for(const label of ['Mo','Di','Mi','Do','Fr','Sa','So'])week.append(make('span','',label));
+  const grid=make('div','days');
+  const offset=(dayOf(iso(m,1))+6)%7;
+  const last=new Date(Date.UTC(year,m,0)).getUTCDate();
+  const cells=Math.ceil((offset+last)/7)*7;
+  for(let index=0;index<cells;index++){
+    const day=index-offset+1;
+    const cell=make('div','day');
+    if(day<1||day>last){
+      cell.classList.add('empty');
+      grid.append(cell);
+      continue;
+    }
+    const date=iso(m,day);
+    const context=$('contextToggle').checked?getContext(date):'';
+    if(index%7>=5)cell.classList.add('weekend');
+    if(context){
+      cell.classList.add('context');
+      cell.title=context;
+    }
+    cell.dataset.date=date;
+    const label=make('span','date',day);
+    if(context)label.setAttribute('aria-label',dateLabel(date)+' '+context);
+    cell.append(label);
+    for(const event of items.filter(value=>value.date===date&&active.has(value.type))){
+      const short=event.short??(event.id==='gv'?'GV':formats[event.type].short);
+      const chip=make('button','event '+event.type,$('monthSelect').value?short+' · '+event.title:short);
+      chip.title=event.title+(event.start?' · '+event.start:'');
+      chip.setAttribute('aria-label',dateLabel(date)+' '+formats[event.type].name+' '+event.title);
+      chip.dataset.conflict=conflicts.has(date)&&!event.derived;
+      chip.draggable=!event.derived;
+      chip.addEventListener('click',()=>openEvent(event));
+      chip.addEventListener('dragstart',e=>{
+        moving=event.id;
+        e.dataTransfer.effectAllowed='move';
+        e.dataTransfer.setData('text/plain',event.id);
+      });
+      chip.addEventListener('dragend',()=>{
+        moving=null;
+        grid.querySelectorAll('.drop').forEach(node=>node.classList.remove('drop'));
+      });
+      cell.append(chip);
+    }
+    cell.addEventListener('dragover',e=>{
+      if(!moving)return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect='move';
+      cell.classList.add('drop');
+    });
+    cell.addEventListener('dragleave',e=>{if(!cell.contains(e.relatedTarget))cell.classList.remove('drop')});
+    cell.addEventListener('drop',e=>{
+      if(!moving)return;
+      e.preventDefault();
+      const event=events.find(value=>value.id===moving);
+      moving=null;
+      if(event.date===date){cell.classList.remove('drop');return}
+      event.date=date;
+      persist(event.title+' verschoben auf '+dateLabel(date));
+    });
+    grid.append(cell);
+  }
+  month.append(head,week,grid);
+  return month;
+}
+function getAgendaSection(label,items){
+  const section=make('section','agenda-month');
+  section.append(make('h2','',label));
+  const visible=items.filter(event=>active.has(event.type));
+  if(!visible.length)section.append(make('p','hint','Keine eingeblendeten Termine.'));
+  for(const event of visible){
+    const button=make('button','agenda-row');
+    button.append(make('span','',dateLabel(event.date)),make('span','tag '+event.type,formats[event.type].name),
+      make('strong','',event.title),make('small','',event.start?event.start+' bis '+event.end+' · '+event.status:event.derived?'Frist':event.status));
+    button.addEventListener('click',()=>openEvent(event));
+    section.append(button);
+  }
+  return section;
+}
+function render(){
+  const all=getAllEvents().sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
+  renderFilters();
+  const conflicts=collectIssues(all);
+  $('yearMode').setAttribute('aria-pressed',mode==='year');
+  $('listMode').setAttribute('aria-pressed',mode==='list');
+  const agenda=$('agenda'),calendar=$('calendar');
+  calendar.hidden=mode!=='year';
+  agenda.hidden=mode!=='list';
+  calendar.replaceChildren();
+  agenda.replaceChildren();
+  const chosen=Number($('monthSelect').value);
+  calendar.classList.toggle('single',!!chosen);
+  const shown=chosen?[chosen]:months.map((_,i)=>i+1);
+  if(mode==='list'&&!chosen){
+    const outside=all.filter(event=>event.date<'2027-01-01');
+    if(outside.length)agenda.append(getAgendaSection('Fristen vor 2027',outside));
+  }
+  for(const month of shown){
+    const items=all.filter(event=>event.date.startsWith(year+'-'+pad(month)+'-'));
+    if(mode==='year')calendar.append(getMonth(month,items,conflicts));
+    else agenda.append(getAgendaSection(months[month-1],items));
+  }
+}
+const form=$('editForm');
+function openEvent(event){
+  editing=event;
+  $('editTitle').textContent=event.derived?event.title:formats[event.type].name+' · '+dateLabel(event.date);
+  for(const field of ['title','date','status','start','end','place','note'])form.elements[field].value=event[field];
+  $('editFields').hidden=!!event.derived;
+  $('saveEdit').hidden=!!event.derived;
+  const linkedText=event.id==='gv'||event.id==='a1'?' Zugehörige Fristen verschieben sich automatisch.':'';
+  $('editHint').textContent=event.derived?dateLabel(event.date)+' '+event.date.slice(0,4)+' · '+event.note:[getContext(event.date),linkedText.trim()].filter(Boolean).join(' · ');
+  $('editor').showModal();
+}
+form.addEventListener('input',()=>form.elements.end.setCustomValidity(''));
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!editing||editing.derived)return;
+  const fields=Object.fromEntries(new FormData(form));
+  fields.title=fields.title.trim();
+  if(!fields.title){form.elements.title.value='';form.elements.title.reportValidity();return}
+  if((fields.start||fields.end)&&(!fields.start||!fields.end||fields.end<=fields.start)){
+    form.elements.end.setCustomValidity('Bitte Beginn und ein späteres Ende angeben oder beide Zeiten leeren.');
+    form.elements.end.reportValidity();
+    return;
+  }
+  Object.assign(editing,fields);
+  $('editor').close();
+  persist(editing.title+' aktualisiert.');
+});
+$('editor').addEventListener('close',()=>form.elements.end.setCustomValidity(''));
+$('closeEdit').addEventListener('click',()=>$('editor').close());
+$('contextToggle').addEventListener('change',render);
+$('monthSelect').addEventListener('change',render);
+$('yearMode').addEventListener('click',()=>{mode='year';render()});
+$('listMode').addEventListener('click',()=>{mode='list';render()});
+$('export').addEventListener('click',()=>{
+  const data=JSON.stringify({year,version:1,events},null,2);
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  const link=make('a');
+  link.href=url;
+  link.download='VfF_Termine_2027.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('import').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{
+  const [file]=e.target.files;
+  e.target.value='';
+  if(!file)return;
+  let imported;
+  try{imported=JSON.parse(await file.text())}catch{}
+  if(!validBackup(imported)){message('Die Datei ist kein gültiger Export dieses Jahreskalenders.');return}
+  if(!confirm('Deine Kopie des Terminplans durch die importierten Termine ersetzen?'))return;
+  events=cleanBackup(imported);
+  persist('Terminplan geladen.');
+});
+render();
+</script>
+</body>
+</html>
