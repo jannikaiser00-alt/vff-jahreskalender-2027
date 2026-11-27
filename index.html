@@ -59,9 +59,9 @@ header{background:#12222e;border-bottom:0}.title-grid{display:flex;align-items:f
 <details class="notes"><summary>Planungsgrundlagen und offene Punkte</summary>
 <h3>Fotografie-Akademie</h3>
 <ul>
-<li>Letzter Akademiekurs am 20.11., Kurswinterpause ab dem Weihnachtsmarkt am 25.11. Die drei Allrounder-Serien liegen im Januar, April und August. Im November bleibt zwischen Herbstmesse, bestehenden Terminen und dem Weihnachtsmarkt kein freier Drei-Termine-Block im üblichen Rhythmus.</li>
+<li>Letzter Akademiekurs am 20.11., Kurswinterpause ab dem Weihnachtsmarkt am 25.11. Die drei eingeplanten Allrounder-Serien liegen im Januar, April und August. Der 11./13./18.11. bleibt als Reserve festgehalten. Am Praxissamstag liegen bereits der VfF-Vortrag, Taste Basel und die Igeho. Ende Oktober läuft gleichzeitig die Herbstmesse und Swiss Indoors.</li>
 <li>Allrounder: Theorie am Donnerstagabend, Praxis am Samstag, Bildanalyse am folgenden Donnerstag. Die Januar-Daten sind vorgegeben. Die Uhrzeiten folgen dem früheren Kursformat und sind für 2027 zu bestätigen.</li>
-<li>Lightroom Classic: drei Abende im Februar. Der Montag als zweiter Termin ermöglicht alle drei Abende ausserhalb der Basler Fasnachts- und Sportferien und ohne Dienstag.</li>
+<li>Lightroom Classic Grundlagen: drei unabhängige Durchgänge mit je drei Abenden im Februar, Juni und September. Der Juni-Durchgang lässt die Art Basel frei und endet vor den Sommerferien. Der September-Durchgang startet eine Woche nach der Bildanalyse des August-Allrounders. Alle Termine liegen am Montag oder Donnerstag.</li>
 <li>Vier Zolli-Erlebniskurse im Abstand von rund zwölf bis dreizehn Wochen. Der 05.06. ersetzt den 29.05. wegen Open House Basel. Lange Erlen liegt dazwischen. Die Herbst-Ausgabe bleibt provisorisch, weil sie am letzten Herbstferientag liegt. Die Vogelkurse liegen ausserhalb der Basler Sommerferien.</li>
 <li>Vor Buchungsfreigabe Kursleitung, Räume, Route und Zeiten prüfen. Bei den Vogelterminen vor Ort die Aktivität und Bedingungen prüfen und die Distanz zu Brutplätzen einhalten. Die Bildrunden zu den Vogelkursen sind freiwillig.</li>
 </ul>
@@ -79,6 +79,7 @@ header{background:#12222e;border-bottom:0}.title-grid{display:flex;align-items:f
 <li><a href="https://data.bs.ch/explore/dataset/100397/">Ferien Basel-Stadt</a> · <a href="https://www.baselland.ch/politik-und-behorden/direktionen/bildungs-kultur-und-sportdirektion/schulferien/schulferien-2026-2027">Ferien Basel-Landschaft Januar bis August</a> · <a href="https://www.baselland.ch/politik-und-behorden/direktionen/bildungs-kultur-und-sportdirektion/schulferien/schulferien-2027-2028">Ferien Basel-Landschaft ab August</a> · <a href="https://www.bs.ch/themen/arbeit-und-steuern/feiertage-im-kanton-basel-stadt">Feiertage Basel-Stadt</a></li>
 <li><a href="https://www.basel.com/de/veranstaltungen/vogel-gryff">Vogel Gryff</a> · <a href="https://www.basel.com/de/veranstaltungen/basler-fasnacht">Fasnacht</a> · <a href="https://www.artbasel.com/basel">Art Basel</a> · <a href="https://www.basel.com/de/veranstaltungen/basel-tattoo">Basel Tattoo</a> · <a href="https://www.basel.com/en/events-calendar/slowup-basel-dreiland-f719398a81">slowUp</a> · <a href="https://www.basel.com/de/veranstaltungen/herbstmesse">Herbstmesse</a> · <a href="https://www.swissindoorsbasel.ch/en/tournament/tournament-dates/">Swiss Indoors</a> · <a href="https://www.bs.ch/pd/marketing/messenundmaerkte/weihnachtsmarkt">Weihnachtsmarkt</a></li>
 <li><a href="https://openhouse-basel.org/">Open House Basel</a> · <a href="https://jkf.ch/">Jugendkulturfestival Basel</a></li>
+<li><a href="https://stadtkonzeptbasel.ch/fileadmin/user_upload/2026/Medienmitteilung_Taste_Basel.pdf">Taste Basel</a> · <a href="https://www.igeho.ch/de/igeho-2027">Igeho</a></li>
 <li>Kursformate der Akademie: <a href="https://www.fotografie-akademie.ch/basiskurs-allrounder-fotografie-akademie-basel">Allrounder</a> · <a href="https://www.fotografie-akademie.ch/grundlagen-lightroom-classic-fotografie-akademie-basel">Lightroom</a> · <a href="https://www.fotografie-akademie.ch/tierfotografie-im-zoo-basel">Zolli</a> · <a href="https://www.fotografie-akademie.ch/fotokurs-lange-erlen">Lange Erlen</a> · <a href="https://www.fotografie-akademie.ch/eisvogel-fotografieren">Eisvogel</a> · <a href="https://www.fotografie-akademie.ch/fotokurs-tageslichtportraits">Tageslichtporträt</a></li>
 </ul>
 </details>
@@ -178,6 +179,12 @@ const allroundParts = [
   ['Praxis vor Ort','Region Basel, Route offen',['13:00','17:00']],
   ['Gemeinsame Bildanalyse','Atelier, Uferstrasse Basel (vorgesehen)',['18:00','20:30']]
 ];
+const lightroomDates = [
+  ['fa-lr','02-04','02-22','02-25'],
+  ['fa-lr-juni','06-10','06-14','06-24'],
+  ['fa-lr-september','09-02','09-09','09-20']
+];
+const lightroomTopics = ['Import und Orientierung','RAW-Entwicklung und Farblook','Lokale Anpassungen und Export'];
 const academyEvents = [
   ...allroundDates.flatMap(([round,...days],i)=>days.map((day,j)=>{
     const [name,place,times]=allroundParts[j];
@@ -185,9 +192,9 @@ const academyEvents = [
       i===0?'Datum vorgegeben. Uhrzeit nach früherem Kursformat, für 2027 bestätigen.':'Termin- und Zeitvorschlag nach früherem Kursformat.',
       times,i===0?'Vorgegeben':'Vorschlag','fa-all-'+i,j+1);
   })),
-  ...[['02-04','Import und Orientierung'],['02-22','RAW-Entwicklung und Farblook'],['02-25','Lokale Anpassungen und Export']].map(([day,name],i)=>
-    academyEvent('fa-lr-'+i,'lightroom',day,'Lightroom Classic · '+name,studio,
-      'Zeitvorschlag für den dreiteiligen Grundlagenkurs. Zweiter Abend ausnahmsweise am Montag wegen der Basler Ferien.',['18:30','21:00'],'Vorschlag','fa-lr',i+1)),
+  ...lightroomDates.flatMap(([series,...days])=>days.map((day,i)=>
+    academyEvent(series+'-'+i,'lightroom',day,'Lightroom Classic · '+lightroomTopics[i],studio,
+      'Abend '+(i+1)+' von 3 im Lightroom-Classic-Grundlagenkurs. Termin- und Zeitvorschlag.',['18:30','21:00'],'Vorschlag',series,i+1))),
   ...['03-07','06-05','08-29','11-20'].map((day,i)=>academyEvent('fa-zoo-'+i,'zoo',day,'Tierfotografie im Zolli','Zoo Basel, Haupteingang',
     'Zeitfenster nach einem früheren Zolli-Kurs. Treffpunkt und Ablauf vor der Buchungsfreigabe bestätigen.',['08:00','13:00'])),
   ...['04-18','10-17'].map((day,i)=>academyEvent('fa-erlen-'+i,'erlen',day,'Heimische Tiere in der Lange Erlen','Tierpark Lange Erlen, Haupteingang',
@@ -220,6 +227,7 @@ const contextDates = [
   ['07-16','07-24','Basel Tattoo','major'],['08-01','08-01','Bundesfeier','holiday'],
   ['09-03','09-04','Jugendkulturfestival Basel','major'],['09-19','09-19','slowUp Basel-Dreiland','major'],['10-02','10-17','Herbstferien','holiday'],
   ['10-23','10-31','Swiss Indoors Basel','major'],['10-23','11-09','Basler Herbstmesse','major'],
+  ['11-12','11-14','Taste Basel','major'],['11-13','11-16','Igeho','major'],
   ['11-25','12-23','Basler Weihnachtsmarkt','season'],['12-18','12-31','Weihnachtsferien','holiday'],
   ['12-25','12-25','Weihnachten','holiday'],['12-26','12-26','Stephanstag','holiday']
 ];
@@ -247,10 +255,11 @@ function getAllEvents(){
     return {id,type:'internal',title,note,short,derived:true,date:daysBefore(anchor.date,days),place:'',status:'Vorschlag',start:'',end:''};
   }));
 }
-const planVersion = 3;
+const planVersion = 4;
 const winterBreakStart = '2027-11-25';
-const key = 'vff-fa-jahreskalender-2027-v3';
-const previousKeys = ['vff-fa-jahreskalender-2027-v2','vff-jahreskalender-2027-github-v1'];
+const key = 'vff-fa-jahreskalender-2027-v4';
+const previousKeys = ['vff-fa-jahreskalender-2027-v3','vff-fa-jahreskalender-2027-v2','vff-jahreskalender-2027-github-v1'];
+const planBeforeExtraLightroom = original.filter(event=>!['fa-lr-juni','fa-lr-september'].includes(event.series));
 const formerDates = {
   1:{w3:'2027-03-06',b4:'2027-04-22',w8:'2027-08-22',p1:'2027-08-26',v1:'2027-09-04'},
   2:{w12:'2027-12-19',v1:'2027-09-04','fa-zoo-1':'2027-05-29'}
@@ -267,7 +276,8 @@ function restorePlan(data){
   if(data?.year!==year||!Number.isInteger(data.version)||!Array.isArray(data.events))return null;
   const baseline = {
     1:clubEvents,
-    2:[...original,...removedDecemberSeries],
+    2:[...planBeforeExtraLightroom,...removedDecemberSeries],
+    3:planBeforeExtraLightroom,
     [planVersion]:original
   }[data.version];
   if(!baseline||data.events.length!==baseline.length)return null;
@@ -286,7 +296,7 @@ function restorePlan(data){
     if(!saved)return {...base};
     const {date,title,place,note,start,end,status}=saved;
     const currentDate=date===formerDates[data.version]?.[base.id]?base.date:date;
-    const currentStatus=data.version<planVersion&&base.id==='v2'&&status==='Vorschlag'?base.status:status;
+    const currentStatus=data.version<=2&&base.id==='v2'&&status==='Vorschlag'?base.status:status;
     return {...base,date:currentDate,title,place,note,start,end,status:currentStatus};
   });
 }
@@ -550,11 +560,15 @@ function renderRhythm(){
   for(const [title,items] of groups){
     const list=rhythmCard(title);
     if(!items.length){list.append(make('li','empty-note','Keine eingeblendeten Termine.'));continue}
-    for(const event of items.filter(item=>item.type!=='allround'||item.part===1)){
-      const series=event.type==='allround'?items.filter(item=>item.series===event.series).sort((a,b)=>a.part-b.part):[event];
-      rhythmEntry(list,event.type==='allround'?event.title.split(' · ')[0]:event.title,
+    const starts=items.filter(item=>!item.series||item.part===1).sort((a,b)=>a.date.localeCompare(b.date));
+    for(const event of starts){
+      const series=event.series?items.filter(item=>item.series===event.series).sort((a,b)=>a.part-b.part):[event];
+      const name=event.type==='lightroom'?'Lightroom Classic · '+months[Number(event.date.slice(5,7))-1]:
+        event.type==='allround'?event.title.split(' · ')[0]:event.title;
+      rhythmEntry(list,name,
         series.map(part=>dateLabel(part.date)+(part.start?' '+part.start+'–'+part.end:'')).join(' · '),event);
     }
+    if(title==='Allrounder')list.append(make('li','empty-note','November-Reserve: 11./13./18.11. Praxiswochenende mit VfF-Vortrag und Messeanlässen belegt.'));
   }
   const animalList=rhythmCard('Tierfotografie · Abstände');
   const wildlife=events.filter(event=>formats[event.type].wildlife&&event.part!==2&&visibleEvent(event)).sort((a,b)=>a.date.localeCompare(b.date));
