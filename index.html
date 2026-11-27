@@ -29,6 +29,7 @@ header{background:#12222e;border-bottom:0}.title-grid{display:flex;align-items:f
 .allround{--tone:#dceafa;--ink:#103f70;--accent:#2468a2}.lightroom{--tone:#e1e5fb;--ink:#353b79;--accent:#646cb0}.zoo{--tone:#e6edea;--ink:#1b513e;--accent:#35715a}.erlen{--tone:#e7eee0;--ink:#405b2f;--accent:#6f884f}.bee{--tone:#faebd1;--ink:#6d4714;--accent:#9a6819}.king{--tone:#e0eef1;--ink:#1d5461;--accent:#4c7e8a}.portrait{--tone:#f1e2e9;--ink:#773e58;--accent:#9c5d79}
 .rhythm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rhythm-card{background:white;border:1px solid #d5dee3;border-radius:8px;padding:14px}.rhythm-card h3{margin:0 0 7px;font-size:1rem}.rhythm-card ol{list-style:none;padding:0;margin:0}.rhythm-card li{padding:7px 0;border-top:1px solid #e6ecef;font-size:.87rem}.rhythm-card button{border:0;background:transparent;text-align:left;padding:0;color:#174a77;text-decoration:underline}.rhythm-card small{display:block;color:#52636d}
 .issues summary{cursor:pointer;font-weight:700}.issues li{margin:5px 0}.issues .info-list{color:#445760}.agenda-row{grid-template-columns:100px 158px minmax(0,1fr) 160px}.tag small{display:block;font-size:.7rem}.editor-series{grid-column:1/-1;color:#204c68}.editor-series input{width:auto}.empty-note{color:#52636d}
+.day.context.school{background:#e9edf3}.day.context.official{background:#e8e0f3}.day.context.bridge{box-shadow:inset 0 -2px #a78ac2}.day.context.public-event{border-top-color:#b29a72}.day-context{display:block;color:#4c5261;font-size:.69rem;line-height:1.25;margin:2px;overflow-wrap:anywhere}.context-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.context-card{background:white;border:1px solid #d5dee3;border-radius:8px;padding:12px 15px}.context-card h2{font-size:1rem;margin:0 0 6px}.context-card ul{list-style:none;margin:0;padding:0}.context-card li{border-top:1px solid #e6ecef;padding:8px 0}.context-card time,.context-card small{display:block;color:#4b606d;font-size:.81rem}.context-card small{margin-top:3px}button:disabled{cursor:default;opacity:.56}
 @media(max-width:850px){.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}.agenda-row{grid-template-columns:86px 122px minmax(0,1fr) 112px}}
 @media(max-width:630px){.title-grid{display:block}.heading-side{border-left:0;padding:8px 0 0}.overview{gap:6px}.scope{padding:9px 7px;font-size:.82rem}.scope small{font-size:.72rem}.rhythm{grid-template-columns:1fr}.agenda-row{grid-template-columns:70px 101px minmax(0,1fr)}}
 @media print{.toolbar,.overview,.issues{display:none!important}.title-grid p,.brand,.heading-side{color:black}}
@@ -44,31 +45,34 @@ header{background:#12222e;border-bottom:0}.title-grid{display:flex;align-items:f
 </div>
 <div class="toolbar">
 <div class="bar">
-  <div class="mode bar"><button class="control" id="yearMode" aria-pressed="true">Kalender</button><button class="control" id="listMode" aria-pressed="false">Terminliste</button><button class="control" id="rhythmMode" aria-pressed="false">FA-Kursrhythmus</button></div>
+  <div class="mode bar"><button class="control" id="yearMode" aria-pressed="true">Kalender</button><button class="control" id="listMode" aria-pressed="false">Terminliste</button><button class="control" id="rhythmMode" aria-pressed="false">FA-Kursrhythmus</button><button class="control" id="contextMode" aria-pressed="false">Ferien &amp; Grossanlässe</button></div>
   <label class="check">Monat <select id="monthSelect" class="control" aria-label="Monat auswählen"><option value="">Ganzes Jahr</option></select></label>
   <label class="check"><input id="contextToggle" type="checkbox" checked> Ferien und Basler Anlässe</label>
-  <div class="actions bar"><button class="control" id="export">Plan exportieren</button><button class="control" id="import">Plan laden</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+  <div class="actions bar"><button class="control" id="undo" disabled>Rückgängig</button><button class="control" id="export">Plan exportieren</button><button class="control" id="import">Plan laden</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 </div>
 <div class="bar" id="filters" aria-label="Formate ein- und ausblenden"></div>
 </div>
-<p class="hint" id="feedback" aria-live="polite">Termin anklicken oder auf einen anderen Tag ziehen. Blau markiert Ferien und Feiertage, Beige ausgewählte Grossanlässe. Änderungen gelten für deine Kopie im Browser.</p>
+<p class="hint" id="feedback" aria-live="polite">Termin anklicken oder verschieben. Blau markiert Schulferien, Violett Feiertage und Beige Grossanlässe. Änderungen gelten für deine Kopie im Browser.</p>
 <details class="issues" id="issues"><summary id="checkTitle">Termincheck</summary><div id="checkDetails"></div></details>
 <div class="calendar" id="calendar" aria-label="Jahreskalender"></div>
 <div id="agenda" hidden></div>
 <div id="rhythm" class="rhythm" hidden></div>
+<div id="contextList" class="context-grid" hidden></div>
 <details class="notes"><summary>Planungsgrundlagen und offene Punkte</summary>
 <h3>Fotografie-Akademie</h3>
 <ul>
-<li>Letzter Akademiekurs am 20.11., Kurswinterpause ab dem Weihnachtsmarkt am 25.11. Die drei eingeplanten Allrounder-Serien liegen im Januar, April und August. Der 11./13./18.11. bleibt als Reserve festgehalten. Am Praxissamstag liegen bereits der VfF-Vortrag, Taste Basel und die Igeho. Ende Oktober läuft gleichzeitig die Herbstmesse und Swiss Indoors.</li>
-<li>Allrounder: Theorie am Donnerstagabend, Praxis am Samstag, Bildanalyse am folgenden Donnerstag. Die Januar-Daten sind vorgegeben. Die Uhrzeiten folgen dem früheren Kursformat und sind für 2027 zu bestätigen.</li>
-<li>Lightroom Classic Grundlagen: drei unabhängige Durchgänge mit je drei Abenden im Februar, Juni und September. Der Juni-Durchgang lässt die Art Basel frei und endet vor den Sommerferien. Der September-Durchgang startet eine Woche nach der Bildanalyse des August-Allrounders. Alle Termine liegen am Montag oder Donnerstag.</li>
-<li>Vier Zolli-Erlebniskurse im Abstand von rund zwölf bis dreizehn Wochen. Der 05.06. ersetzt den 29.05. wegen Open House Basel. Lange Erlen liegt dazwischen. Die Herbst-Ausgabe bleibt provisorisch, weil sie am letzten Herbstferientag liegt. Die Vogelkurse liegen ausserhalb der Basler Sommerferien.</li>
+<li>Vier Allrounder im Januar, April, August und November. Die November-Serie endet am Mittwoch, 24.11., vor Beginn des Weihnachtsmarkts. Der 13.11. bleibt für den VfF-Vortrag frei. Am selben Wochenende finden Taste Basel und die Igeho statt. Ende Oktober überlappen Herbstmesse und Swiss Indoors.</li>
+<li>Die Allrounder-Daten im Januar sind vorgegeben. Die Uhrzeiten folgen dem früheren Kursformat und sind für 2027 zu bestätigen. Ab dem 25.11. ist Kurswinterpause für die Akademie.</li>
+<li>Lightroom Classic Grundlagen läuft in drei eigenständigen Durchgängen mit je drei Wochen am selben Wochentag. Der erste startet nach den Sportferien. Der Juni-Block liegt auf Montagen und vermeidet die Art Basel. Der September-Block folgt auf den August-Allrounder.</li>
+<li>Fünf Zolli-Kurse, vier Kurse in der Lange Erlen und sechs Tageslichtporträt-Kurse. Die Januar-Ausgabe im Zolli sowie die Tier- und Porträttermine in den Sommer- und Herbstferien sind provisorisch. Die Herbsttermine vermeiden das Wochenende der Herbstmesse-Eröffnung. Die Vogelkurse liegen ausserhalb der Basler Sommerferien.</li>
+<li>Die April-, Mai- und Juni-Porträts liegen am Freitagnachmittag oder frühen Freitagabend. Die Zeiten sind als Vorschlag auf das saisonale Tageslicht abgestimmt. Modelle und Treffpunkte früh bestätigen.</li>
 <li>Vor Buchungsfreigabe Kursleitung, Räume, Route und Zeiten prüfen. Bei den Vogelterminen vor Ort die Aktivität und Bedingungen prüfen und die Distanz zu Brutplätzen einhalten. Die Bildrunden zu den Vogelkursen sind freiwillig.</li>
 </ul>
 <h3>Verein für Fotografie</h3>
 <ul>
 <li>Die Zeitfenster folgen dem aktuellen Förderdossier. Fotowalks 13:00 bis 15:00, Bildbesprechungen 19:00 bis 20:30, Portfolioabende 19:00 bis 21:00, Vorträge samstags 17:00 bis 18:30. Die Raumblöcke im Hauptkonzept umfassen bis zu drei Stunden für Bildbesprechungen und Vorträge sowie bis zu fünf Stunden für Portfolioabende, inklusive Vor- und Nachbereitung.</li>
 <li>Für den gemeinsamen Rhythmus liegen der März-Fotowalk am 20.03., die April-Bildbesprechung am 15.04., der August-Fotowalk am 15.08. und der erste Portfolioabend am 24.08. Die Fotowalks im März und August berühren dadurch die Ferien.</li>
+<li>Die Juni-Bildbesprechung rückt vom 21.06. auf den 28.06., damit Lightroom drei Montage am Stück belegt.</li>
 <li>Der Dezember-Fotowalk rückt auf den 05.12. vor. Der September-Vortrag findet wegen des Jugendkulturfestivals am 25.09. statt. Der Herbstmesse-Walk liegt bewusst während der Messe. Der Vortrag am 30.10. bleibt wegen Herbstmesse und Swiss Indoors provisorisch. Der Fotowalk am 24.10. ist in Muttenz vorgesehen.</li>
 <li>Alle Daten sind Vorschläge. Vor Veröffentlichung Verfügbarkeit des Co-Präsidiums, der Akademietermine, der Räume, der Referierenden und der Finanzierung abgleichen. Das Atelier im Rheinhafen ist für Innenanlässe vorgesehen. Treffpunkte und Schlechtwetterentscheide je Walk mit der Einladung klären. Eigene Kamera und Anmeldung einplanen. Die Teilnahme ist kostenlos.</li>
 <li>Die Vernissage ist der sichtbare Termin der Jahresausstellung. Ort, Laufzeit, Öffnungszeiten und Aufsicht bleiben bis zur Raumzusage offen. Ausstellungsbeteiligung ist freiwillig und läuft über eine offene Ausschreibung. Eine Teilnahme an früheren Formaten ist dafür nicht erforderlich.</li>
@@ -142,7 +146,7 @@ const reviewIdeas = [
   ['03-17','Details, die ein Bild tragen'],
   ['04-15','Was erzählt der Ausschnitt?'],
   ['05-28','Struktur und Wiederholung'],
-  ['06-21','Bewegung im Einzelbild'],
+  ['06-28','Bewegung im Einzelbild'],
   ['07-27','Licht und Schatten'],
   ['08-18','Welche Bilder passen zusammen?'],
   ['09-16','Reihenfolge und Rhythmus'],
@@ -172,7 +176,8 @@ const academyEvent = (id,type,day,title,place,note,times,status='Vorschlag',seri
 const allroundDates = [
   ['Januar','01-21','01-23','01-28'],
   ['April','04-22','04-24','04-29'],
-  ['August','08-19','08-21','08-26']
+  ['August','08-19','08-21','08-26'],
+  ['November','11-18','11-20','11-24']
 ];
 const allroundParts = [
   ['Theorie und Kamera','Atelier, Uferstrasse Basel (vorgesehen)',['18:00','20:30']],
@@ -180,31 +185,51 @@ const allroundParts = [
   ['Gemeinsame Bildanalyse','Atelier, Uferstrasse Basel (vorgesehen)',['18:00','20:30']]
 ];
 const lightroomDates = [
-  ['fa-lr','02-04','02-22','02-25'],
-  ['fa-lr-juni','06-10','06-14','06-24'],
-  ['fa-lr-september','09-02','09-09','09-20']
+  ['fa-lr','02-25','03-04','03-11'],
+  ['fa-lr-juni','06-07','06-14','06-21'],
+  ['fa-lr-september','09-06','09-13','09-20']
 ];
 const lightroomTopics = ['Import und Orientierung','RAW-Entwicklung und Farblook','Lokale Anpassungen und Export'];
+const zooDates = [
+  ['fa-zoo-winter','01-31','Provisorisch','Wintertermin nach dem Januar-Allrounder. Nachfrage und Wetter im Blick behalten.'],
+  ['fa-zoo-0','03-07'],['fa-zoo-1','06-05'],['fa-zoo-2','08-29'],
+  ['fa-zoo-3','10-17','Provisorisch','Letzter Tag der Herbstferien. Vor Buchungsfreigabe Nachfrage prüfen.']
+];
+const erlenDates = [
+  ['fa-erlen-0','04-18','Vorschlag','Frühlingsausgabe zwischen März-Zolli und dem Mai-Programm.'],
+  ['fa-erlen-2','05-02','Vorschlag','Sonntag nach dem Tag der Arbeit. Zwei Wochen Abstand zur ersten Lange Erlen.'],
+  ['fa-erlen-3','07-25','Provisorisch','Ein bewusster Sommerferientermin für Personen, die in der Region bleiben. Basel Tattoo endet am Vortag.'],
+  ['fa-erlen-1','10-03','Provisorisch','Erstes Wochenende der Herbstferien. Nachfrage vor Freigabe prüfen.']
+];
+const portraitDates = [
+  ['fa-portrait','03-13',['13:00','17:00'],'Beginn aus bisherigem Buchungskontext, Ende als Vorschlag.'],
+  ['fa-portrait-2','04-09',['15:30','19:30'],'Freitagnachmittag nach den Frühjahrsferien.'],
+  ['fa-portrait-3','05-21',['16:30','20:30'],'Freitagnachmittag mit langem Tageslicht.'],
+  ['fa-portrait-4','06-11',['16:30','20:30'],'Freitag vor der Art Basel mit langem Tageslicht.'],
+  ['fa-portrait-5','09-05',['13:00','17:00'],'Sonntag nach dem Jugendkulturfestival.'],
+  ['fa-portrait-6','10-09',['13:00','17:00'],'Herbstferien. Nachfrage vor der Freigabe prüfen.']
+];
 const academyEvents = [
   ...allroundDates.flatMap(([round,...days],i)=>days.map((day,j)=>{
     const [name,place,times]=allroundParts[j];
-    return academyEvent('fa-all-'+i+'-'+j,'allround',day,'Allrounder '+round+' · '+name,place,
-      i===0?'Datum vorgegeben. Uhrzeit nach früherem Kursformat, für 2027 bestätigen.':'Termin- und Zeitvorschlag nach früherem Kursformat.',
-      times,i===0?'Vorgegeben':'Vorschlag','fa-all-'+i,j+1);
+    const series=i===3?'fa-all-november':'fa-all-'+i;
+    const note=i===0?'Datum vorgegeben. Uhrzeit nach früherem Kursformat, für 2027 bestätigen.':
+      i===3&&j===2?'Bildanalyse am Mittwoch, damit die Serie vor dem Basler Weihnachtsmarkt endet.':'Termin- und Zeitvorschlag nach früherem Kursformat.';
+    return academyEvent(series+'-'+j,'allround',day,'Allrounder '+round+' · '+name,place,note,times,i===0?'Vorgegeben':'Vorschlag',series,j+1);
   })),
   ...lightroomDates.flatMap(([series,...days])=>days.map((day,i)=>
     academyEvent(series+'-'+i,'lightroom',day,'Lightroom Classic · '+lightroomTopics[i],studio,
       'Abend '+(i+1)+' von 3 im Lightroom-Classic-Grundlagenkurs. Termin- und Zeitvorschlag.',['18:30','21:00'],'Vorschlag',series,i+1))),
-  ...['03-07','06-05','08-29','11-20'].map((day,i)=>academyEvent('fa-zoo-'+i,'zoo',day,'Tierfotografie im Zolli','Zoo Basel, Haupteingang',
-    'Zeitfenster nach einem früheren Zolli-Kurs. Treffpunkt und Ablauf vor der Buchungsfreigabe bestätigen.',['08:00','13:00'])),
-  ...['04-18','10-17'].map((day,i)=>academyEvent('fa-erlen-'+i,'erlen',day,'Heimische Tiere in der Lange Erlen','Tierpark Lange Erlen, Haupteingang',
-    i?'Uhrzeit vorgeschlagen. Letzter Tag der Herbstferien, Nachfrage für diesen Termin abklären.':'Uhrzeit vorgeschlagen. Deutlicher zeitlicher Abstand zu beiden Zolli-Terminen im Frühjahr.',
-    ['09:00','13:00'],i?'Provisorisch':'Vorschlag')),
+  ...zooDates.map(([id,day,status,note])=>academyEvent(id,'zoo',day,'Tierfotografie im Zolli','Zoo Basel, Haupteingang',
+    note??'Zeitfenster nach einem früheren Zolli-Kurs. Treffpunkt und Ablauf vor der Buchungsfreigabe bestätigen.',['08:00','13:00'],status)),
+  ...erlenDates.map(([id,day,status,note])=>academyEvent(id,'erlen',day,'Heimische Tiere in der Lange Erlen','Tierpark Lange Erlen, Haupteingang',
+    'Uhrzeit vorgeschlagen. '+note,['09:00','13:00'],status)),
   academyEvent('fa-bee','bee','06-26','Bienenfresser im Wallis','Wallis, Treffpunkt offen','Uhrzeit vorgeschlagen. Sichtungen, Distanz und Bedingungen vor Ort abklären. Freiwillige Bildbesprechung am Folgetermin.',['07:30','11:30'],'Provisorisch','fa-bee',1),
   academyEvent('fa-bee-review','bee','06-30','Bienenfresser · freiwillige Bildbesprechung',studio,'Separater Abend in Basel. Uhrzeit vorgeschlagen.',['18:30','20:30'],'Provisorisch','fa-bee',2),
   academyEvent('fa-king','king','09-18','Eisvogel am Neuenburgersee','Neuenburgersee, Treffpunkt offen','Spätsommertermin. Uhrzeit nach früherem Kursformat, Sichtungen und Wasserstand vorher abklären.',['07:30','11:30'],'Provisorisch','fa-king',1),
   academyEvent('fa-king-review','king','09-29','Eisvogel · freiwillige Bildbesprechung',studio,'Separater Abend in Basel. Zeitfenster nach früherem Kursformat.',['18:30','20:30'],'Provisorisch','fa-king',2),
-  academyEvent('fa-portrait','portrait','03-13','Tageslichtporträts mit Model','Basel, urbaner Raum am Rhein','Provisorisch. Beginn 13:00 aus bisherigem Buchungskontext, Ende 17:00 als Vorschlag. Model und Treffpunkt bestätigen.',['13:00','17:00'],'Provisorisch')
+  ...portraitDates.map(([id,day,times,note])=>academyEvent(id,'portrait',day,'Tageslichtporträts mit Model',
+    'Basel, urbaner Raum am Rhein',note+' Model und Treffpunkt bestätigen.',times,'Provisorisch'))
 ];
 const original = [...clubEvents,...academyEvents];
 const linked = [
@@ -218,19 +243,26 @@ const linked = [
   ['a-build','a1',1,'Aufbau der Ausstellung','Hängung, Beschriftung und Ablauf vor Ort prüfen.','Aufbau']
 ];
 const contextDates = [
-  ['01-01','01-03','Weihnachtsferien','holiday'],['01-01','01-01','Neujahr','holiday'],
-  ['01-20','01-20','Vogel Gryff','major'],['02-06','02-21','Fasnachts- und Sportferien','holiday'],
-  ['02-15','02-17','Basler Fasnacht','major'],['03-20','04-04','Frühjahrsferien','holiday'],
-  ['03-26','03-29','Osterwochenende','holiday'],['05-01','05-01','Tag der Arbeit','holiday'],
-  ['05-06','05-09','Auffahrtswochenende','holiday'],['05-15','05-17','Pfingstwochenende','holiday'],
-  ['05-29','05-30','Open House Basel','major'],['06-17','06-20','Art Basel','major'],['07-03','08-15','Sommerferien','holiday'],
-  ['07-16','07-24','Basel Tattoo','major'],['08-01','08-01','Bundesfeier','holiday'],
-  ['09-03','09-04','Jugendkulturfestival Basel','major'],['09-19','09-19','slowUp Basel-Dreiland','major'],['10-02','10-17','Herbstferien','holiday'],
+  ['01-01','01-03','Weihnachtsferien','school'],['01-01','01-01','Neujahr','official'],
+  ['01-20','01-20','Vogel Gryff','major'],['02-06','02-21','Fasnachts- und Sportferien','school'],
+  ['02-15','02-17','Basler Fasnacht','major'],['03-20','04-04','Frühjahrsferien','school'],
+  ['03-26','03-29','Osterwochenende','bridge'],['03-26','03-26','Karfreitag','official'],
+  ['03-29','03-29','Ostermontag','official'],['05-01','05-01','Tag der Arbeit','official'],
+  ['05-06','05-09','Auffahrtswochenende','bridge'],['05-06','05-06','Auffahrt','official'],
+  ['05-15','05-17','Pfingstwochenende','bridge'],['05-17','05-17','Pfingstmontag','official'],
+  ['05-29','05-30','Open House Basel','major'],['06-17','06-20','Art Basel','major'],['07-03','08-15','Sommerferien','school'],
+  ['07-16','07-24','Basel Tattoo','major'],['08-01','08-01','Bundesfeier','official'],
+  ['09-03','09-04','Jugendkulturfestival Basel','major'],['09-19','09-19','slowUp Basel-Dreiland','major'],['10-02','10-17','Herbstferien','school'],
   ['10-23','10-31','Swiss Indoors Basel','major'],['10-23','11-09','Basler Herbstmesse','major'],
   ['11-12','11-14','Taste Basel','major'],['11-13','11-16','Igeho','major'],
-  ['11-25','12-23','Basler Weihnachtsmarkt','season'],['12-18','12-31','Weihnachtsferien','holiday'],
-  ['12-25','12-25','Weihnachten','holiday'],['12-26','12-26','Stephanstag','holiday']
+  ['11-25','12-23','Basler Weihnachtsmarkt','season'],['12-18','12-31','Weihnachtsferien','school'],
+  ['12-25','12-25','Weihnachten','official'],['12-26','12-26','Stephanstag','official']
 ];
+const contextCategories = {
+  school:['Schulferien',['school']],
+  official:['Feiertage und lange Wochenenden',['official','bridge']],
+  events:['Grossanlässe',['major','season']]
+};
 const $ = id=>document.getElementById(id);
 const pad = n=>String(n).padStart(2,'0');
 const iso = (m,d)=>year+'-'+pad(m)+'-'+pad(d);
@@ -249,17 +281,20 @@ const getContext = date=>contextFor(date).map(([, ,name])=>name).join(' · ');
 const orgOf = type=>formats[type].org??'vff';
 const daysBetween = (start,end)=>Math.round((Date.parse(end)-Date.parse(start))/86400000);
 const isWeekend = date=>[0,6].includes(dayOf(date));
+const isLightroomDay = date=>[1,3,4,5].includes(dayOf(date));
 function getAllEvents(){
   return events.concat(linked.map(([id,parent,days,title,note,short])=>{
     const anchor=events.find(event=>event.id===parent);
     return {id,type:'internal',title,note,short,derived:true,date:daysBefore(anchor.date,days),place:'',status:'Vorschlag',start:'',end:''};
   }));
 }
-const planVersion = 4;
+const planVersion = 5;
 const winterBreakStart = '2027-11-25';
-const key = 'vff-fa-jahreskalender-2027-v4';
-const previousKeys = ['vff-fa-jahreskalender-2027-v3','vff-fa-jahreskalender-2027-v2','vff-jahreskalender-2027-github-v1'];
-const planBeforeExtraLightroom = original.filter(event=>!['fa-lr-juni','fa-lr-september'].includes(event.series));
+const key = 'vff-fa-jahreskalender-2027-v5';
+const previousKeys = ['vff-fa-jahreskalender-2027-v4','vff-fa-jahreskalender-2027-v3','vff-fa-jahreskalender-2027-v2','vff-jahreskalender-2027-github-v1'];
+const addedEvents = new Set(['fa-zoo-winter','fa-erlen-2','fa-erlen-3',...portraitDates.slice(1).map(([id])=>id)]);
+const planV4 = original.filter(event=>event.series!=='fa-all-november'&&!addedEvents.has(event.id));
+const planBeforeExtraLightroom = planV4.filter(event=>!['fa-lr-juni','fa-lr-september'].includes(event.series));
 const formerDates = {
   1:{w3:'2027-03-06',b4:'2027-04-22',w8:'2027-08-22',p1:'2027-08-26',v1:'2027-09-04'},
   2:{w12:'2027-12-19',v1:'2027-09-04','fa-zoo-1':'2027-05-29'}
@@ -267,6 +302,12 @@ const formerDates = {
 const removedDecemberSeries = [0,1,2].map(part=>({id:'fa-all-3-'+part,type:'allround'}));
 const statuses = ['Vorschlag','Vorgegeben','Provisorisch','Angefragt','Bestätigt'];
 const textFields = {title:120,place:140,note:1000};
+function lightroomSeriesAreWeekly(list){
+  return lightroomDates.every(([series])=>{
+    const items=list.filter(item=>item.series===series).sort((a,b)=>a.part-b.part);
+    return items.length===3&&isLightroomDay(items[0].date)&&items.slice(1).every((item,i)=>daysBetween(items[i].date,item.date)===7);
+  });
+}
 function dateValid(value){
   if(typeof value!=='string'||!/^2027-\d{2}-\d{2}$/.test(value))return false;
   const parsed=new Date(value+'T12:00:00Z');
@@ -278,6 +319,7 @@ function restorePlan(data){
     1:clubEvents,
     2:[...planBeforeExtraLightroom,...removedDecemberSeries],
     3:planBeforeExtraLightroom,
+    4:planV4,
     [planVersion]:original
   }[data.version];
   if(!baseline||data.events.length!==baseline.length)return null;
@@ -291,14 +333,26 @@ function restorePlan(data){
       ((!event.start&&!event.end)||(event.start&&event.end&&event.end>event.start));
   });
   if(!valid)return null;
-  return original.map(base=>{
+  const revisedDefaults={b6:'2027-06-21','fa-zoo-3':'2027-11-20','fa-erlen-1':'2027-10-17'};
+  const restored=original.map(base=>{
     const saved=data.events.find(event=>event.id===base.id);
     if(!saved)return {...base};
     const {date,title,place,note,start,end,status}=saved;
-    const currentDate=date===formerDates[data.version]?.[base.id]?base.date:date;
-    const currentStatus=data.version<=2&&base.id==='v2'&&status==='Vorschlag'?base.status:status;
-    return {...base,date:currentDate,title,place,note,start,end,status:currentStatus};
+    const legacyDefault=formerDates[data.version]?.[base.id];
+    const obsoleteDate=data.version<planVersion&&status!=='Bestätigt'&&(date===legacyDefault||date===revisedDefaults[base.id]);
+    const historicTalk=data.version<=2&&base.id==='v2'&&status==='Vorschlag';
+    return {...base,title,place,note:obsoleteDate&&revisedDefaults[base.id]?base.note:note,start,end,
+      date:obsoleteDate?base.date:date,status:obsoleteDate||historicTalk?base.status:status};
   });
+  if(data.version<planVersion){
+    for(const [series,...days] of lightroomDates){
+      const items=restored.filter(item=>item.series===series).sort((a,b)=>a.part-b.part);
+      if(!isLightroomDay(items[0].date)||items.slice(1).some((item,i)=>daysBetween(items[i].date,item.date)!==7)){
+        items.forEach((item,i)=>{item.date=year+'-'+days[i]});
+      }
+    }
+  }
+  return lightroomSeriesAreWeekly(restored)?restored:null;
 }
 let events = original.map(event=>({...event}));
 try{
@@ -312,8 +366,24 @@ let mode = 'year';
 let scope = 'all';
 let moving = null;
 let editing = null;
+let undoSnapshot = null;
 const visibleEvent = event=>active.has(event.type)&&(scope==='all'||orgOf(event.type)===scope);
 function message(value){$('feedback').textContent=value}
+function rememberEdit(){
+  undoSnapshot=events.map(event=>({...event}));
+}
+function moveDates(event,date,entireSeries){
+  const weekly=event.type==='lightroom';
+  if(weekly&&!isLightroomDay(date))return {error:'Lightroom braucht einen Wochentag ausser Dienstag.'};
+  const group=event.series&&(weekly||entireSeries)?events.filter(item=>item.series===event.series):[event];
+  const shift=daysBetween(event.date,date);
+  const dates=group.map(item=>daysBefore(item.date,-shift));
+  if(dates.some(value=>!dateValid(value)))return {error:'Alle Termine der Serie müssen im Jahr 2027 liegen.'};
+  return {group,dates};
+}
+function applyMove({group,dates}){
+  group.forEach((event,i)=>{event.date=dates[i]});
+}
 function persist(value){
   try{
     localStorage.setItem(key,JSON.stringify({year,version:planVersion,events}));
@@ -395,10 +465,12 @@ function collectIssues(all){
     const previous=wildlife[index-1];
     if(!previous)continue;
     const distance=daysBetween(previous.date,event.date);
-    if(distance<18){
+    if(distance<14){
       notes.push('Nur '+distance+' Tage zwischen '+previous.title+' ('+dateLabel(previous.date)+') und '+event.title+' ('+dateLabel(event.date)+').');
       conflicts.add(previous.date);
       conflicts.add(event.date);
+    }else if(distance<21){
+      advisories.push('Tierfotografie: '+distance+' Tage zwischen '+dateLabel(previous.date)+' '+previous.title+' und '+dateLabel(event.date)+' '+event.title+'.');
     }
   }
   const select=(type,month)=>events.filter(event=>event.type===type&&Number(event.date.slice(5,7))===month);
@@ -443,7 +515,7 @@ function collectIssues(all){
   if(advisories.length){
     const list=make('ul','info-list');
     for(const note of advisories)list.append(make('li','',note));
-    box.append(make('strong','','Ferien und Grossanlässe im aktuellen Plan'),list);
+    box.append(make('strong','','Hinweise zu Ferien, Grossanlässen und kurzen Abständen'),list);
   }
   return conflicts;
 }
@@ -467,18 +539,22 @@ function getMonth(m,items,conflicts){
       continue;
     }
     const date=iso(m,day);
-    const context=$('contextToggle').checked?getContext(date):'';
+    const dayContext=$('contextToggle').checked?contextFor(date):[];
+    const context=dayContext.map(([, ,name])=>name).join(' · ');
     if(index%7>=5)cell.classList.add('weekend');
     if(context){
       cell.classList.add('context');
-      const dates=contextFor(date);
-      cell.classList.add(dates.some(([, , ,kind])=>kind==='holiday')?'holiday':'public-event');
+      for(const [, , ,kind] of dayContext)cell.classList.add(kind==='major'||kind==='season'?'public-event':kind);
       cell.title=context;
     }
     cell.dataset.date=date;
     const label=make('span','date',day);
     if(context)label.setAttribute('aria-label',dateLabel(date)+' '+context);
     cell.append(label);
+    if($('monthSelect').value){
+      const captions=dayContext.filter(([first,last])=>[first,last].includes(date.slice(5))).map(([, ,name])=>name);
+      if(captions.length)cell.append(make('small','day-context',captions.join(' · ')));
+    }
     for(const event of items.filter(value=>value.date===date&&visibleEvent(value))){
       const short=event.short??(event.id==='gv'?'GV':event.part===2&&formats[event.type].wildlife?'Bildrunde':formats[event.type].short);
       const chip=make('button','event '+event.type+(orgOf(event.type)==='fa'?' academy':''),$('monthSelect').value?short+' · '+event.title:short);
@@ -511,9 +587,13 @@ function getMonth(m,items,conflicts){
       e.preventDefault();
       const event=events.find(value=>value.id===moving);
       moving=null;
-      if(event.date===date){cell.classList.remove('drop');return}
-      event.date=date;
-      persist(event.title+' verschoben auf '+dateLabel(date));
+      cell.classList.remove('drop');
+      if(!event||event.date===date)return;
+      const move=moveDates(event,date,false);
+      if(move.error){message(move.error);return}
+      rememberEdit();
+      applyMove(move);
+      persist(move.group.length>1?'Lightroom-Serie verschoben.':event.title+' verschoben auf '+dateLabel(date));
     });
     grid.append(cell);
   }
@@ -568,7 +648,6 @@ function renderRhythm(){
       rhythmEntry(list,name,
         series.map(part=>dateLabel(part.date)+(part.start?' '+part.start+'–'+part.end:'')).join(' · '),event);
     }
-    if(title==='Allrounder')list.append(make('li','empty-note','November-Reserve: 11./13./18.11. Praxiswochenende mit VfF-Vortrag und Messeanlässen belegt.'));
   }
   const animalList=rhythmCard('Tierfotografie · Abstände');
   const wildlife=events.filter(event=>formats[event.type].wildlife&&event.part!==2&&visibleEvent(event)).sort((a,b)=>a.date.localeCompare(b.date));
@@ -580,6 +659,28 @@ function renderRhythm(){
     rhythmEntry(animalList,formats[event.type].name,dateLabel(event.date)+spacing+(imageRound?' · Bildrunde '+dateLabel(imageRound.date):''),event);
   }
 }
+function renderContext(chosen){
+  const holder=$('contextList');
+  holder.replaceChildren();
+  const first=chosen?pad(chosen)+'-01':'01-01';
+  const last=chosen?pad(chosen)+'-'+pad(new Date(Date.UTC(year,chosen,0)).getUTCDate()):'12-31';
+  for(const [, [title,kinds]] of Object.entries(contextCategories)){
+    const card=make('section','context-card');
+    const list=make('ul');
+    for(const [start,end,name,kind] of contextDates.filter(([a,b,,k])=>a<=last&&b>=first&&kinds.includes(k))){
+      const line=make('li');
+      const from=year+'-'+start,to=year+'-'+end;
+      const time=make('time','',dateLabel(from)+(start===end?'':' bis '+dateLabel(to)));
+      time.dateTime=from;
+      line.append(make('strong','',name),time);
+      if(kind==='bridge')line.append(make('small','','Planungsfenster rund um den Feiertag'));
+      list.append(line);
+    }
+    if(!list.children.length)list.append(make('li','empty-note','Keine Einträge in diesem Zeitraum.'));
+    card.append(make('h2','',title),list);
+    holder.append(card);
+  }
+}
 function render(){
   const all=getAllEvents().sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
   renderFilters();
@@ -587,16 +688,22 @@ function render(){
   $('yearMode').setAttribute('aria-pressed',mode==='year');
   $('listMode').setAttribute('aria-pressed',mode==='list');
   $('rhythmMode').setAttribute('aria-pressed',mode==='rhythm');
+  $('contextMode').setAttribute('aria-pressed',mode==='context');
+  $('undo').disabled=!undoSnapshot;
   const agenda=$('agenda'),calendar=$('calendar');
   calendar.hidden=mode!=='year';
   agenda.hidden=mode!=='list';
   $('rhythm').hidden=mode!=='rhythm';
+  $('contextList').hidden=mode!=='context';
+  $('filters').hidden=mode==='context';
+  $('contextToggle').disabled=mode==='context';
   calendar.replaceChildren();
   agenda.replaceChildren();
   const chosen=Number($('monthSelect').value);
   calendar.classList.toggle('single',!!chosen);
   $('monthSelect').disabled=mode==='rhythm';
   if(mode==='rhythm'){renderRhythm();return}
+  if(mode==='context'){renderContext(chosen);return}
   const shown=chosen?[chosen]:months.map((_,i)=>i+1);
   if(mode==='list'&&!chosen){
     const outside=all.filter(event=>event.date<'2027-01-01');
@@ -615,9 +722,10 @@ function openEvent(event){
   for(const field of ['title','date','status','start','end','place','note'])form.elements[field].value=event[field];
   $('editFields').hidden=!!event.derived;
   $('saveEdit').hidden=!!event.derived;
-  $('seriesField').hidden=!event.series;
+  $('seriesField').hidden=!event.series||event.type==='lightroom';
   $('moveSeries').checked=false;
-  const linkedText=event.id==='gv'||event.id==='a1'?' Zugehörige Fristen verschieben sich automatisch.':'';
+  const linkedText=event.type==='lightroom'?'Datum verschieben verschiebt alle drei Abende gemeinsam im Wochenrhythmus.':
+    event.id==='gv'||event.id==='a1'?'Zugehörige Fristen verschieben sich automatisch.':'';
   $('editHint').textContent=event.derived?dateLabel(event.date)+' '+event.date.slice(0,4)+' · '+event.note:[getContext(event.date),linkedText.trim()].filter(Boolean).join(' · ');
   $('editor').showModal();
 }
@@ -636,17 +744,14 @@ form.addEventListener('submit',e=>{
     form.elements.end.reportValidity();
     return;
   }
-  if(editing.series&&$('moveSeries').checked&&fields.date!==editing.date){
-    const shift=daysBetween(editing.date,fields.date);
-    const companions=events.filter(item=>item.series===editing.series&&item.id!==editing.id);
-    const dates=companions.map(item=>daysBefore(item.date,-shift));
-    if(dates.some(date=>!dateValid(date))){
-      form.elements.date.setCustomValidity('Die ganze Kursserie muss innerhalb von 2027 bleiben.');
-      form.elements.date.reportValidity();
-      return;
-    }
-    companions.forEach((item,i)=>{item.date=dates[i]});
+  const move=moveDates(editing,fields.date,$('moveSeries').checked);
+  if(move.error){
+    form.elements.date.setCustomValidity(move.error);
+    form.elements.date.reportValidity();
+    return;
   }
+  rememberEdit();
+  applyMove(move);
   Object.assign(editing,fields);
   $('editor').close();
   persist(editing.title+' aktualisiert.');
@@ -661,6 +766,13 @@ $('monthSelect').addEventListener('change',render);
 $('yearMode').addEventListener('click',()=>{mode='year';render()});
 $('listMode').addEventListener('click',()=>{mode='list';render()});
 $('rhythmMode').addEventListener('click',()=>{mode='rhythm';render()});
+$('contextMode').addEventListener('click',()=>{mode='context';render()});
+$('undo').addEventListener('click',()=>{
+  if(!undoSnapshot)return;
+  events=undoSnapshot;
+  undoSnapshot=null;
+  persist('Letzte Änderung rückgängig gemacht.');
+});
 for(const button of $('scopes').querySelectorAll('button')){
   button.addEventListener('click',()=>{
     scope=button.dataset.scope;
@@ -689,6 +801,7 @@ $('importFile').addEventListener('change',async e=>{
   const restored=restorePlan(imported);
   if(!restored){message('Die Datei ist kein gültiger Export dieses Jahreskalenders.');return}
   if(!confirm('Deine Kopie des Terminplans durch die importierten Termine ersetzen?'))return;
+  rememberEdit();
   events=restored;
   persist('Terminplan geladen.');
 });
