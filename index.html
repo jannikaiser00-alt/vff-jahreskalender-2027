@@ -43,6 +43,8 @@ header{background:linear-gradient(112deg,#172842,#213766);border-bottom:0}header
 .allround{--tone:#e3ebff;--ink:#213e86;--accent:#365cb5}.lightroom{--tone:#eee6fc;--ink:#573a86;--accent:#8157af}.zoo{--tone:#e0f3ec;--ink:#235a47;--accent:#3a8065}.erlen{--tone:#edf3dd;--ink:#485b2e;--accent:#738745}.bee{--tone:#feefd0;--ink:#704711;--accent:#ac751e}.king{--tone:#dff2f6;--ink:#215c72;--accent:#4a849a}.portrait{--tone:#f9e4ee;--ink:#833452;--accent:#b5557a}.walk{--tone:#eee6dd;--ink:#654a31;--accent:#936f50}.review{--tone:#e2f0f3;--ink:#325968;--accent:#5c8392}.portfolio{--tone:#f0e9f8;--ink:#674f79;--accent:#9277a2}.talk{--tone:#f5ecdf;--ink:#654a33;--accent:#a67e52}.show{--tone:#f2e4e7;--ink:#793e50;--accent:#a9697b}
 @media(max-width:630px){.overview{grid-template-columns:repeat(3,minmax(0,1fr))}.scope{padding:8px 6px}.scope small{line-height:1.25}.toolbar{padding:10px}.view-status{display:block}.view-status .hint{margin:7px 0 9px}.filter-field:first-child{flex-basis:100%}.actions{margin-left:0}}
 @media print{header{background:white}.view-status,.day-preview{display:none!important}}
+.fa-custom{--accent:#29748a;--tone:#e2f3f7;--ink:#164858}.vff-custom{--accent:#54744c;--tone:#e7f1e3;--ink:#314a2b}
+#editForm [hidden]{display:none}.modal-actions .remove-entry{margin-right:auto;color:#921c36}
 </style>
 </head>
 <body>
@@ -57,7 +59,7 @@ header{background:linear-gradient(112deg,#172842,#213766);border-bottom:0}header
 <div class="bar">
   <div class="mode bar"><button class="control" id="yearMode" aria-pressed="true">Kalender</button><button class="control" id="listMode" aria-pressed="false">Terminliste</button><button class="control" id="rhythmMode" aria-pressed="false">FA-Kursrhythmus</button><button class="control" id="contextMode" aria-pressed="false">Ferien &amp; Grossanlässe</button></div>
   <label class="check">Monat <select id="monthSelect" class="control" aria-label="Monat auswählen"><option value="">Ganzes Jahr</option></select></label>
-  <div class="actions bar"><button class="control" id="undo" disabled>Rückgängig</button><button class="control" id="export">Plan exportieren</button><button class="control" id="import">Plan laden</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+  <div class="actions bar"><button class="control primary" id="addEntry">+ Neuer Eintrag</button><button class="control" id="undo" disabled>Rückgängig</button><button class="control" id="export">Plan exportieren</button><button class="control" id="import">Plan laden</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 </div>
 <div class="filter-row" id="termFilters">
   <label class="filter-field">Suchen<input type="search" id="termSearch" placeholder="Kurs, Anlass oder Ort" class="control"></label>
@@ -120,6 +122,9 @@ header{background:linear-gradient(112deg,#172842,#213766);border-bottom:0}header
 <form id="editForm">
 <h2 id="editTitle">Termin bearbeiten</h2>
 <fieldset id="editFields" class="form-grid">
+<label class="field" id="entryOrg" hidden>Organisation<select name="organisation" disabled><option value="fa">Fotografie-Akademie</option><option value="vff">Verein für Fotografie</option></select></label>
+<label class="field" id="entryType" hidden>Format<select name="format" disabled></select></label>
+<label class="field full" id="entryFormatLabel" hidden>Eigenes Format (optional)<input name="formatLabel" maxlength="80" placeholder="z. B. Workshop, Exkursion oder Treffen" disabled></label>
 <label class="field full">Thema oder Titel<input name="title" required maxlength="120"></label>
 <label class="field">Datum<input name="date" type="date" min="2027-01-01" max="2027-12-31" required></label>
 <label class="field">Status<select name="status"><option value="Vorschlag">Vorschlag</option><option value="Vorgegeben">Vorgegeben</option><option value="Provisorisch">Provisorisch</option><option value="Angefragt">Angefragt</option><option value="Bestätigt">Bestätigt</option></select></label>
@@ -131,7 +136,7 @@ header{background:linear-gradient(112deg,#172842,#213766);border-bottom:0}header
 <label class="check editor-series" id="seriesField" hidden><input id="moveSeries" type="checkbox"> Ganze Kursserie um dieselbe Anzahl Tage verschieben</label>
 </fieldset>
 <p class="modal-note" id="editHint"></p>
-<div class="modal-actions"><button type="button" class="control" id="closeEdit">Schliessen</button><button class="control primary" id="saveEdit">Speichern</button></div>
+<div class="modal-actions"><button type="button" class="control remove-entry" id="removeEntry" hidden>Eintrag löschen</button><button type="button" class="control" id="closeEdit">Schliessen</button><button class="control primary" id="saveEdit">Speichern</button></div>
 </form>
 </dialog>
 <div id="dayPreview" class="day-preview" role="tooltip" hidden></div>
@@ -155,7 +160,9 @@ const formats = {
   erlen: {name:'Lange Erlen', short:'Erlen', org:'fa', wildlife:true},
   bee: {name:'Bienenfresser', short:'Biene', org:'fa', wildlife:true},
   king: {name:'Eisvogel', short:'Eisvogel', org:'fa', wildlife:true},
-  portrait: {name:'Tageslichtporträt', short:'Porträt', org:'fa'}
+  portrait: {name:'Tageslichtporträt', short:'Porträt', org:'fa'},
+  'fa-custom': {name:'Freies Akademie-Format', org:'fa'},
+  'vff-custom': {name:'Freies VfF-Format'}
 };
 const months = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const weekdays = ['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -314,6 +321,9 @@ function contextFor(date){
 }
 const getContext = date=>contextFor(date).map(([, ,name])=>name).join(' · ');
 const orgOf = type=>formats[type].org??'vff';
+const formatName = event=>event.formatLabel||formats[event.type].name;
+const isCustomEntry = event=>/^custom-[0-9a-f-]{36}$/.test(event.id);
+const isFreeFormat = type=>type==='fa-custom'||type==='vff-custom';
 const daysBetween = (start,end)=>Math.round((Date.parse(end)-Date.parse(start))/86400000);
 const isWeekend = date=>[0,6].includes(dayOf(date));
 const isLightroomDay = date=>[1,3,4,5].includes(dayOf(date));
@@ -323,10 +333,10 @@ function getAllEvents(){
     return {id,type:'internal',title,note,short,derived:true,date:daysBefore(anchor.date,days),place:'',status:'Vorschlag',start:'',end:''};
   }));
 }
-const planVersion = 6;
+const planVersion = 7;
 const winterBreakStart = '2027-11-25';
-const key = 'vff-fa-jahreskalender-2027-v6';
-const previousKeys = ['vff-fa-jahreskalender-2027-v5','vff-fa-jahreskalender-2027-v4','vff-fa-jahreskalender-2027-v3','vff-fa-jahreskalender-2027-v2','vff-jahreskalender-2027-github-v1'];
+const key = 'vff-fa-jahreskalender-2027-v7';
+const previousKeys = ['vff-fa-jahreskalender-2027-v6','vff-fa-jahreskalender-2027-v5','vff-fa-jahreskalender-2027-v4','vff-fa-jahreskalender-2027-v3','vff-fa-jahreskalender-2027-v2','vff-jahreskalender-2027-github-v1'];
 const addedEvents = new Set(['fa-zoo-winter','fa-erlen-2','fa-erlen-3',...portraitDates.slice(1).map(([id])=>id)]);
 const planV4 = original.filter(event=>event.series!=='fa-all-november'&&!addedEvents.has(event.id));
 const planBeforeExtraLightroom = planV4.filter(event=>!['fa-lr-juni','fa-lr-september'].includes(event.series));
@@ -350,6 +360,12 @@ function dateValid(value){
   const parsed=new Date(value+'T12:00:00Z');
   return !Number.isNaN(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
 }
+function validEventFields(event){
+  return dateValid(event.date)&&statuses.includes(event.status)&&typeof event.title==='string'&&event.title.trim().length>0&&
+    Object.entries(textFields).every(([field,limit])=>typeof event[field]==='string'&&event[field].length<=limit)&&
+    ['start','end'].every(field=>typeof event[field]==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/.test(event[field]))&&
+    ((!event.start&&!event.end)||(event.start&&event.end&&event.end>event.start));
+}
 function restorePlan(data){
   if(data?.year!==year||!Number.isInteger(data.version)||!Array.isArray(data.events))return null;
   const baseline = {
@@ -358,26 +374,24 @@ function restorePlan(data){
     3:planBeforeExtraLightroom,
     4:planV4,
     5:original,
+    6:original,
     [planVersion]:original
   }[data.version];
-  if(!baseline||data.events.length!==baseline.length)return null;
-  const valid=baseline.every(base=>{
-    const matching=data.events.filter(event=>event?.id===base.id&&event?.type===base.type);
-    if(matching.length!==1)return false;
-    const [event]=matching;
-    return dateValid(event.date)&&statuses.includes(event.status)&&typeof event.title==='string'&&event.title.trim().length>0&&
-      Object.entries(textFields).every(([field,limit])=>typeof event[field]==='string'&&event[field].length<=limit)&&
-      ['start','end'].every(field=>typeof event[field]==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/.test(event[field]))&&
-      ((!event.start&&!event.end)||(event.start&&event.end&&event.end>event.start));
-  });
-  if(!valid)return null;
+  if(!baseline||data.events.some(event=>!event||typeof event.id!=='string'||!validEventFields(event)))return null;
+  const byId=new Map(data.events.map(event=>[event.id,event]));
+  if(byId.size!==data.events.length||!baseline.every(base=>byId.get(base.id)?.type===base.type))return null;
+  const baselineIds=new Set(baseline.map(event=>event.id));
+  const extras=data.events.filter(event=>!baselineIds.has(event.id));
+  if(extras.length&&(data.version!==planVersion||!extras.every(event=>isCustomEntry(event)&&
+    Object.hasOwn(formats,event.type)&&typeof event.formatLabel==='string'&&event.formatLabel.length<=80&&
+    (isFreeFormat(event.type)||!event.formatLabel))))return null;
   const revisedDefaults={b6:'2027-06-21','fa-zoo-3':'2027-11-20','fa-erlen-1':'2027-10-17'};
   const restored=original.map(base=>{
-    const saved=data.events.find(event=>event.id===base.id);
+    const saved=byId.get(base.id);
     if(!saved)return {...base};
     const {date,title,place,note,start,end,status}=saved;
     const legacyDefault=formerDates[data.version]?.[base.id];
-    const obsoleteDate=data.version<planVersion&&status!=='Bestätigt'&&(date===legacyDefault||date===revisedDefaults[base.id]);
+    const obsoleteDate=data.version<6&&status!=='Bestätigt'&&(date===legacyDefault||date===revisedDefaults[base.id]);
     const historicTalk=data.version<=2&&base.id==='v2'&&status==='Vorschlag';
     const oldTimes=earlierPortraitTimes[base.id];
     const useNewTimes=obsoleteDate&&oldTimes?.[0]===start&&oldTimes?.[1]===end;
@@ -385,7 +399,7 @@ function restorePlan(data){
       start:useNewTimes?base.start:start,end:useNewTimes?base.end:end,
       date:obsoleteDate?base.date:date,status:obsoleteDate||historicTalk?base.status:status};
   });
-  if(data.version<planVersion){
+  if(data.version<6){
     for(const [series,...days] of lightroomDates){
       const items=restored.filter(item=>item.series===series).sort((a,b)=>a.part-b.part);
       if(!isLightroomDay(items[0].date)||items.slice(1).some((item,i)=>daysBetween(items[i].date,item.date)!==7)){
@@ -393,7 +407,9 @@ function restorePlan(data){
       }
     }
   }
-  return lightroomSeriesAreWeekly(restored)?restored:null;
+  if(!lightroomSeriesAreWeekly(restored))return null;
+  return restored.concat(extras.map(({id,type,formatLabel,date,title,place,note,start,end,status})=>
+    ({id,type,formatLabel,date,title,place,note,start,end,status,series:'',part:0})));
 }
 let events = original.map(event=>({...event}));
 try{
@@ -419,16 +435,16 @@ function visibleEvent(event){
   if(kind==='weekday'&&isWeekend(event.date))return false;
   if(kind==='context'&&!contextFor(event.date).some(([, , ,mark])=>contextVisible(mark)))return false;
   const term=filterText($('termSearch').value);
-  return !term||filterText([formats[event.type].name,event.title,event.place,event.note].join(' ')).includes(term);
+  return !term||filterText([formatName(event),event.title,event.place,event.note].join(' ')).includes(term);
 }
 function message(value){$('feedback').textContent=value}
 function rememberEdit(){
   undoSnapshot=events.map(event=>({...event}));
 }
-function moveDates(event,date,entireSeries){
-  const weekly=event.type==='lightroom';
+function moveDates(event,date,entireSeries,type=event.type){
+  const weekly=event.type==='lightroom'&&event.series;
   if(weekly&&!isLightroomDay(date))return {error:'Lightroom braucht einen Wochentag ausser Dienstag.'};
-  if(event.type==='portrait'&&!isWeekend(date)&&event.date!==date)return {error:'Tageslichtporträts gehören auf Samstag oder Sonntag.'};
+  if(type==='portrait'&&!isWeekend(date)&&event.date!==date)return {error:'Tageslichtporträts gehören auf Samstag oder Sonntag.'};
   const group=event.series&&(weekly||entireSeries)?events.filter(item=>item.series===event.series):[event];
   const shift=daysBetween(event.date,date);
   const dates=group.map(item=>daysBefore(item.date,-shift));
@@ -476,7 +492,7 @@ function renderFilters(){
   for(const button of holder.children){
     const type=button.dataset.type;
     const matching=events.filter(event=>event.type===type);
-    const count=type==='allround'||type==='lightroom'?new Set(matching.map(event=>event.series)).size:matching.filter(event=>!(formats[type].wildlife&&event.part===2)).length;
+    const count=type==='allround'||type==='lightroom'?new Set(matching.map(event=>event.series||event.id)).size:matching.filter(event=>!(formats[type].wildlife&&event.part===2)).length;
     button.textContent=formats[type].name+(type==='internal'?'':' · '+count);
     button.setAttribute('aria-pressed',active.has(type));
     button.hidden=scope!=='all'&&scope!==orgOf(type);
@@ -661,7 +677,7 @@ function coursePreview(event,marks){
   const time=event.start?event.start+(event.end?'–'+event.end:'')+' Uhr':'';
   const organisation=orgOf(event.type)==='fa'?'Fotografie-Akademie':'Verein für Fotografie';
   return [event.title,[dateLabel(date)+' '+date.slice(0,4),time,organisation].filter(Boolean).join(' · '),
-    event.type==='lightroom'?'Lightroom-Serie · Abend '+event.part+' von 3':'',
+    event.type==='lightroom'&&event.series?'Lightroom-Serie · Abend '+event.part+' von 3':event.formatLabel||'',
     event.place?'Ort: '+event.place:'',
     event.derived?'Abgeleitete Frist: Sie verschiebt sich mit dem zugehörigen Termin.':event.status+' · '+(statusMeanings[event.status]??''),
     ...marks.map(([start,end,name])=>name+' · '+contextRange(start,end))];
@@ -740,10 +756,11 @@ function getMonth(m,items,conflicts){
     cell.append(label);
     for(const event of dayEvents){
       const short=event.short??(event.id==='gv'?'GV':event.part===2&&formats[event.type].wildlife?'Bildrunde':
-        event.type==='lightroom'&&!$('monthSelect').value?'LR '+event.part+'/3':formats[event.type].short);
-      const chip=make('button','event '+event.type+(orgOf(event.type)==='fa'?' academy':''),$('monthSelect').value?short+' · '+event.title:short);
+        event.type==='lightroom'&&event.series&&!$('monthSelect').value?'LR '+event.part+'/3':formats[event.type].short);
+      const caption=isCustomEntry(event)?event.title:$('monthSelect').value?short+' · '+event.title:short;
+      const chip=make('button','event '+event.type+(orgOf(event.type)==='fa'?' academy':''),caption);
       previewFor(chip,()=>coursePreview(event,dayContext));
-      chip.setAttribute('aria-label',dateLabel(date)+' '+formats[event.type].name+' '+event.title);
+      chip.setAttribute('aria-label',dateLabel(date)+' '+formatName(event)+' '+event.title);
       chip.dataset.conflict=conflicts.has(date)&&!event.derived;
       chip.dataset.fixed=event.status==='Vorgegeben'||event.status==='Bestätigt';
       chip.draggable=!event.derived;
@@ -793,7 +810,7 @@ function getAgendaSection(label,items){
   for(const event of visible){
     const button=make('button','agenda-row');
     previewFor(button,()=>coursePreview(event,contextFor(event.date).filter(([, , ,kind])=>contextVisible(kind))));
-    const tag=make('span','tag '+event.type,formats[event.type].name);
+    const tag=make('span','tag '+event.type,formatName(event));
     tag.append(make('small','',orgOf(event.type)==='fa'?'Akademie':'VfF'));
     button.append(make('span','',dateLabel(event.date)),tag,
       make('strong','',event.title),make('small','',event.start?event.start+' bis '+event.end+' · '+event.status:event.derived?'Frist':event.status));
@@ -832,7 +849,7 @@ function renderRhythm(){
     const starts=items.filter(item=>!item.series||item.part===1).sort((a,b)=>a.date.localeCompare(b.date));
     for(const event of starts){
       const series=event.series?items.filter(item=>item.series===event.series).sort((a,b)=>a.part-b.part):[event];
-      const name=event.type==='lightroom'?'Lightroom Classic · '+months[Number(event.date.slice(5,7))-1]:
+      const name=event.type==='lightroom'&&event.series?'Lightroom Classic · '+months[Number(event.date.slice(5,7))-1]:
         event.type==='allround'?event.title.split(' · ')[0]:event.title;
       rhythmEntry(list,name,
         series.map(part=>dateLabel(part.date)+(part.start?' '+part.start+'–'+part.end:'')).join(' · '),event);
@@ -845,7 +862,7 @@ function renderRhythm(){
     const previous=wildlife[index-1];
     const imageRound=events.find(item=>item.series&&item.series===event.series&&item.part===2);
     const spacing=previous?' · '+daysBetween(previous.date,event.date)+' Tage nach '+formats[previous.type].name:'';
-    rhythmEntry(animalList,formats[event.type].name,dateLabel(event.date)+spacing+(imageRound?' · Bildrunde '+dateLabel(imageRound.date):''),event);
+    rhythmEntry(animalList,isCustomEntry(event)?event.title:formats[event.type].name,dateLabel(event.date)+spacing+(imageRound?' · Bildrunde '+dateLabel(imageRound.date):''),event);
   }
 }
 function renderContext(chosen){
@@ -911,29 +928,75 @@ function render(){
   }
 }
 const form=$('editForm');
-function openEvent(event){
+function updateFormatLabel(){
+  const free=isFreeFormat(form.elements.format.value);
+  $('entryFormatLabel').hidden=!free;
+  form.elements.formatLabel.disabled=!free;
+}
+function chooseFormats(type){
+  const organisation=form.elements.organisation.value;
+  const available=Object.keys(formats).filter(format=>orgOf(format)===organisation);
+  const ordered=[organisation+'-custom',...available.filter(format=>!isFreeFormat(format))];
+  form.elements.format.replaceChildren(...ordered.map(format=>{
+    const option=make('option','',isFreeFormat(format)?'Freies Format':formats[format].name);
+    option.value=format;
+    return option;
+  }));
+  form.elements.format.value=type??ordered[0];
+  updateFormatLabel();
+}
+function openEvent(event=null){
   hideDayPreview();
   editing=event;
-  $('editTitle').textContent=event.derived?event.title:(orgOf(event.type)==='fa'?'Akademie':'VfF')+' · '+formats[event.type].name+' · '+dateLabel(event.date);
-  for(const field of ['title','date','status','start','end','place','note'])form.elements[field].value=event[field];
-  $('editStatusHelp').textContent=statusMeanings[event.status]??'';
-  $('editFields').hidden=!!event.derived;
-  $('saveEdit').hidden=!!event.derived;
-  $('seriesField').hidden=!event.series||event.type==='lightroom';
+  const flexible=!event||isCustomEntry(event);
+  const readonly=!!event?.derived;
+  const weekly=event?.type==='lightroom'&&event.series;
+  $('editTitle').textContent=!event?'Neuer Eintrag':readonly?event.title:
+    (orgOf(event.type)==='fa'?'Akademie':'VfF')+' · '+formatName(event)+' · '+dateLabel(event.date);
+  form.reset();
+  $('entryOrg').hidden=$('entryType').hidden=!flexible;
+  form.elements.organisation.disabled=form.elements.format.disabled=!flexible;
+  if(flexible){
+    form.elements.organisation.value=event?orgOf(event.type):scope==='vff'?'vff':'fa';
+    chooseFormats(event?.type);
+    form.elements.formatLabel.value=event?.formatLabel??'';
+  }else{
+    $('entryFormatLabel').hidden=true;
+    form.elements.formatLabel.disabled=true;
+  }
+  if(event){
+    for(const field of ['title','date','status','start','end','place','note'])form.elements[field].value=event[field];
+  }
+  $('editStatusHelp').textContent=statusMeanings[form.elements.status.value]??'';
+  $('editFields').hidden=readonly;
+  $('saveEdit').hidden=readonly;
+  $('removeEntry').hidden=!event||!flexible;
+  $('seriesField').hidden=!event?.series||!!weekly;
   $('moveSeries').checked=false;
-  const linkedText=event.type==='lightroom'?'Datum verschieben verschiebt alle drei Abende gemeinsam im Wochenrhythmus.':
-    event.id==='gv'||event.id==='a1'?'Zugehörige Fristen verschieben sich automatisch.':'';
-  $('editHint').textContent=event.derived?dateLabel(event.date)+' '+event.date.slice(0,4)+' · '+event.note:[getContext(event.date),linkedText.trim()].filter(Boolean).join(' · ');
+  const linkedText=weekly?'Datum verschieben verschiebt alle drei Abende gemeinsam im Wochenrhythmus.':
+    event?.id==='gv'||event?.id==='a1'?'Zugehörige Fristen verschieben sich automatisch.':'';
+  $('editHint').textContent=!event?'Uhrzeit, Ort und Notizen kannst du auch später ergänzen.':
+    readonly?dateLabel(event.date)+' '+event.date.slice(0,4)+' · '+event.note:[getContext(event.date),linkedText].filter(Boolean).join(' · ');
   $('editor').showModal();
 }
+$('addEntry').addEventListener('click',()=>openEvent());
+form.elements.organisation.addEventListener('change',()=>chooseFormats());
+form.elements.format.addEventListener('change',updateFormatLabel);
+$('removeEntry').addEventListener('click',()=>{
+  if(!editing||!isCustomEntry(editing))return;
+  rememberEdit();
+  events=events.filter(event=>event.id!==editing.id);
+  $('editor').close();
+  persist(editing.title+' gelöscht.');
+});
 form.addEventListener('input',()=>{
   form.elements.end.setCustomValidity('');
   form.elements.date.setCustomValidity('');
 });
 form.addEventListener('submit',e=>{
   e.preventDefault();
-  if(!editing||editing.derived)return;
-  const fields=Object.fromEntries(new FormData(form));
+  if(editing?.derived)return;
+  const {organisation,format,formatLabel,...fields}=Object.fromEntries(new FormData(form));
   fields.title=fields.title.trim();
   if(!fields.title){form.elements.title.value='';form.elements.title.reportValidity();return}
   if((fields.start||fields.end)&&(!fields.start||!fields.end||fields.end<=fields.start)){
@@ -941,17 +1004,35 @@ form.addEventListener('submit',e=>{
     form.elements.end.reportValidity();
     return;
   }
-  const move=moveDates(editing,fields.date,$('moveSeries').checked);
-  if(move.error){
+  if(format==='portrait'&&!isWeekend(fields.date)){
+    form.elements.date.setCustomValidity('Tageslichtporträts gehören auf Samstag oder Sonntag.');
+    form.elements.date.reportValidity();
+    return;
+  }
+  const move=editing?moveDates(editing,fields.date,$('moveSeries').checked,format):null;
+  if(move?.error){
     form.elements.date.setCustomValidity(move.error);
     form.elements.date.reportValidity();
     return;
   }
   rememberEdit();
-  applyMove(move);
-  Object.assign(editing,fields);
+  if(editing){
+    applyMove(move);
+    Object.assign(editing,fields);
+    if(format)Object.assign(editing,{type:format,formatLabel:formatLabel?.trim()??''});
+  }else{
+    const entry={id:'custom-'+crypto.randomUUID(),type:format,formatLabel:formatLabel?.trim()??'',series:'',part:0,...fields};
+    events.push(entry);
+    if(scope!=='all')scope=organisation;
+    if(!['year','list'].includes(mode))mode='year';
+    if($('monthSelect').value)$('monthSelect').value=String(Number(entry.date.slice(5,7)));
+    active.add(entry.type);
+    if(!visibleEvent(entry)){
+      for(const id of ['termSearch','statusFilter','dayFilter'])$(id).value='';
+    }
+  }
   $('editor').close();
-  persist(editing.title+' aktualisiert.');
+  persist(fields.title+(editing?' aktualisiert.':' hinzugefügt.'));
 });
 $('editor').addEventListener('close',()=>{
   hideDayPreview();
@@ -1004,6 +1085,7 @@ document.addEventListener('focusout',()=>{
   if(keyboardPreview)hideDayPreview();
 });
 const controlDescriptions={
+  addEntry:['Neuer Eintrag','Erstellt einen Kurs oder Anlass für die Fotografie-Akademie oder den VfF.'],
   yearMode:['Kalender','Zeigt alle sichtbaren Termine als Monatsraster.'],
   listMode:['Terminliste','Zeigt die gefilterten Termine chronologisch mit Uhrzeit, Status und Hinweisen.'],
   rhythmMode:['FA-Kursrhythmus','Gruppiert die Termine der Fotografie-Akademie zu Serien und zeigt die Abstände der Tierfotografie-Kurse.'],
