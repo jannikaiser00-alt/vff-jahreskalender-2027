@@ -250,7 +250,14 @@ const portraitDates = [
   ['fa-portrait-5','09-05',['13:00','17:00'],'Sonntag nach dem Jugendkulturfestival.'],
   ['fa-portrait-6','10-09',['13:00','17:00'],'Herbstferien. Nachfrage vor der Freigabe prüfen.']
 ];
+const cityCourses = [
+  {...academyEvent('fa-night-mar','fa-custom','03-10','Basel by Night','Basel, Treffpunkt offen','Zeitfenster für Dämmerung und Nachtfotografie.',['18:00','21:00']),formatLabel:'Basel by Night'},
+  {...academyEvent('fa-street-apr','fa-custom','04-10','Streetfotografie Basel','Basel, Innenstadt','Genauen Treffpunkt vor dem Kurs bestätigen.',['16:00','20:00']),formatLabel:'Streetfotografie'},
+  {...academyEvent('fa-night-may','fa-custom','05-19','Basel by Night','Basel, Treffpunkt offen','Zweiter Abend mit Dämmerung und Nachtfotografie.',['19:00','22:00']),formatLabel:'Basel by Night'}
+];
+const cityCourseIds = new Set(cityCourses.map(event=>event.id));
 const academyEvents = [
+  ...cityCourses,
   ...allroundDates.flatMap(([round,...days],i)=>days.map((day,j)=>{
     const [name,place,times]=allroundParts[j];
     const series=i===3?'fa-all-november':'fa-all-'+i;
@@ -379,7 +386,7 @@ function restorePlan(data){
   }[data.version];
   if(!baseline||data.events.some(event=>!event||typeof event.id!=='string'||!validEventFields(event)))return null;
   const byId=new Map(data.events.map(event=>[event.id,event]));
-  if(byId.size!==data.events.length||!baseline.every(base=>byId.get(base.id)?.type===base.type))return null;
+  if(byId.size!==data.events.length||!baseline.every(base=>byId.get(base.id)?.type===base.type||(!byId.has(base.id)&&cityCourseIds.has(base.id))))return null;
   const baselineIds=new Set(baseline.map(event=>event.id));
   const extras=data.events.filter(event=>!baselineIds.has(event.id));
   if(extras.length&&(data.version!==planVersion||!extras.every(event=>isCustomEntry(event)&&
