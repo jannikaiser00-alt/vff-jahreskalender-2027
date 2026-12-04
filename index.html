@@ -251,9 +251,9 @@ const portraitDates = [
   ['fa-portrait-6','10-09',['13:00','17:00'],'Herbstferien. Nachfrage vor der Freigabe prüfen.']
 ];
 const cityCourses = [
-  {...academyEvent('fa-night-mar','fa-custom','03-10','Basel by Night','Basel, Treffpunkt offen','Zeitfenster für Dämmerung und Nachtfotografie.',['18:00','21:00']),formatLabel:'Basel by Night'},
-  {...academyEvent('fa-street-apr','fa-custom','04-10','Streetfotografie Basel','Basel, Innenstadt','Genauen Treffpunkt vor dem Kurs bestätigen.',['16:00','20:00']),formatLabel:'Streetfotografie'},
-  {...academyEvent('fa-night-may','fa-custom','05-19','Basel by Night','Basel, Treffpunkt offen','Zweiter Abend mit Dämmerung und Nachtfotografie.',['19:00','22:00']),formatLabel:'Basel by Night'}
+  {...academyEvent('fa-night-mar','fa-custom','03-10','Basel by Night','Basel, Treffpunkt offen','Zeitfenster für Dämmerung und Nachtfotografie.',['18:00','21:00']),formatLabel:'Basel by Night',short:'Night'},
+  {...academyEvent('fa-street-apr','fa-custom','04-10','Streetfotografie Basel','Basel, Innenstadt','Genauen Treffpunkt vor dem Kurs bestätigen.',['16:00','20:00']),formatLabel:'Streetfotografie',short:'Street'},
+  {...academyEvent('fa-night-may','fa-custom','05-19','Basel by Night','Basel, Treffpunkt offen','Zweiter Abend mit Dämmerung und Nachtfotografie.',['19:00','22:00']),formatLabel:'Basel by Night',short:'Night'}
 ];
 const cityCourseIds = new Set(cityCourses.map(event=>event.id));
 const academyEvents = [
